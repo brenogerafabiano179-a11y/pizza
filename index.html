@@ -61,7 +61,12 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 .loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
 .loader.done{opacity:0;visibility:hidden}
 .loader div{text-align:center}
-.loader b{display:block;font-family:var(--d);font-size:clamp(64px,14vw,180px);line-height:1;color:var(--ember);font-weight:400}
+.loader b{display:block;font-family:var(--d);font-size:clamp(54px,11vw,150px);line-height:1;color:var(--ink);font-weight:400;text-transform:uppercase;letter-spacing:.01em;margin:18px 0 10px;white-space:nowrap}
+.loader b span{display:inline-block;animation:ldl .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ldl{from{opacity:0;transform:translateY(60%);filter:blur(6px)}}
+.loader .ldp{width:96px;height:96px;margin:0 auto;filter:drop-shadow(0 0 30px rgba(255,91,31,.55));animation:spin 4s linear infinite,ldin .8s ease-out both}
+@keyframes ldin{from{opacity:0;transform:scale(.4)}}
+.loader #ldN{color:var(--ember);font-weight:700}
 .loader span{color:var(--mut);font-size:15px}
 .loader i{display:block;width:min(260px,60vw);height:3px;background:var(--s3);margin:18px auto 0;border-radius:9px;overflow:hidden}
 .loader i em{display:block;height:100%;width:0;background:var(--ember);transition:width .25s}
@@ -472,7 +477,7 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
 </head>
 <body>
 <a class="skip" href="#cardapio">Pular para o cardápio</a>
-<div class="loader" id="loader" aria-hidden="true"><div><b id="ldN">0</b><span>Acendendo o forno…</span><i><em id="ldB"></em></i></div></div>
+<div class="loader" id="loader" aria-hidden="true"><div><img src="img/hero.webp" alt="" width="96" height="96" class="spin ldp"><b id="ldName">Nonna Brasa</b><span>Acendendo o forno… <span id="ldN" class="num">0%</span></span><i><em id="ldB"></em></i></div></div>
 <div class="glow" id="glow" aria-hidden="true"></div>
 
 <div id="site">
@@ -592,7 +597,7 @@ const IMGS=['p-margherita.webp','p-calabresa.webp','p-pepperoni.webp','p-portugu
 /* ---------- dados de exemplo ---------- */
 function seed(){
  const P=(id,cat,name,desc,price,o={})=>({id,cat,name,desc,price,promo:null,art:'pizza',img:'',tag:'',active:true,soldout:false,...o});
- const D=(id,name,desc,price)=>P(id,'bebidas',name,desc,price,{art:'drink'});
+ const D=(id,name,desc,price,opts,img='')=>P(id,'bebidas',name,desc,price,{art:'drink',opts,img});
  const products=[
   P('calabresa','salgadas','Calabresa da Nonna','Calabresa artesanal, cebola roxa, azeitona preta, tomate e muçarela.',52.9,{promo:44.9,img:'p-calabresa.webp',tag:'Mais pedida'}),
   P('margherita','salgadas','Margherita','Molho de tomate da casa, muçarela, manjericão fresco e azeite.',54.9,{img:'p-margherita.webp',tag:'Clássica'}),
@@ -603,11 +608,11 @@ function seed(){
   P('queijos','salgadas','Quatro queijos','Muçarela, provolone, parmesão e gorgonzola gratinados na lenha.',62.9,{img:'p-queijos.webp'}),
   P('rucula','salgadas','Rúcula e tomate','Muçarela de búfala, tomate-cereja, abobrinha e rúcula fresca.',59.9,{img:'p-rucula.webp',tag:'Leve'}),
   P('morango','doces','Morango com geleia','Morangos frescos sobre geleia artesanal de frutas vermelhas.',49.9,{img:'p-morango.webp',tag:'Sobremesa'}),
-  D('longneck','Long neck gelada','Pilsen ou puro malte, 355 ml.',12.9),
-  D('refri2l','Refrigerante 2 L','Cola, guaraná ou laranja. Escolha na observação.',14),
-  D('lata','Refrigerante lata','350 ml, cola, guaraná ou laranja.',6.5),
-  D('suco','Suco natural 500 ml','Laranja, maracujá ou limão, feito na hora.',9.9),
-  D('agua','Água mineral 500 ml','Com ou sem gás.',4)
+  D('refri2l','Refrigerante 2 L','Garrafa de 2 litros, bem gelada.',14,['Cola','Cola zero','Guaraná','Laranja','Limão']),
+  D('lata','Refrigerante lata 350 ml','Lata bem gelada.',6.5,['Cola','Cola zero','Guaraná','Laranja','Limão']),
+  D('suco','Suco natural 500 ml','Feito na hora, com a fruta.',9.9,['Laranja','Maracujá','Limão','Abacaxi com hortelã']),
+  D('agua','Água mineral 500 ml','Garrafa de 500 ml.',4,['Sem gás','Com gás']),
+  D('longneck','Long neck gelada','Garrafa de 355 ml, trincando.',12.9,['Pilsen','Puro malte'],'p-cerveja.webp')
  ];
  const now=Date.now(),m=60000;
  const zones=[
@@ -620,12 +625,12 @@ function seed(){
   return {id,at,status,hist,items,sub,disc:0,fee:z.fee,total:sub+z.fee,coupon:null,mode:'entrega',zone:{name:z.name,fee:z.fee,tmin:z.tmin,tmax:z.tmax},addr:{street:'Rua dos Ipês',num:String(100+id%90),comp:'',ref:''},cli,pay,drv,eta:at+(20+z.tmax)*m,demo:true}};
  const I=(pid,name,detail,unit,qty=1)=>({key:uid(),pid,name,detail,unit,qty});
  const orders=[
-  O(1045,3,'novo',[I('pepperoni','Pepperoni','Grande · Borda Catupiry',73.9),I('refri2l','Refrigerante 2 L','',14)],'Vila Nova',{name:'Marina S.',phone:'27999990011'},{m:'pix'},null),
+  O(1045,3,'novo',[I('pepperoni','Pepperoni','Grande · Borda Catupiry',73.9),I('refri2l','Refrigerante 2 L','Guaraná',14)],'Vila Nova',{name:'Marina S.',phone:'27999990011'},{m:'pix'},null),
   O(1044,14,'forno',[I('calabresa','½ Calabresa da Nonna + ½ Margherita','Família · Sem borda',72.9)],'Centro',{name:'Rafael T.',phone:'27999990022'},{m:'cartao'},null),
-  O(1043,31,'saiu',[I('frango','Frango com Catupiry','Grande · Borda Cheddar',67.9),I('longneck','Long neck gelada','',12.9,2)],'Bela Vista',{name:'Bruna L.',phone:'27999990033'},{m:'dinheiro',change:150},'d1'),
+  O(1043,31,'saiu',[I('frango','Frango com Catupiry','Grande · Borda Cheddar',67.9),I('longneck','Long neck gelada','Pilsen',12.9,2)],'Bela Vista',{name:'Bruna L.',phone:'27999990033'},{m:'dinheiro',change:150},'d1'),
   O(1042,70,'entregue',[I('toscana','Toscana','Grande · Sem borda',62.9),I('morango','Morango com geleia','Média · Sem borda',39.9)],'Jardim América',{name:'Diego M.',phone:'27999990044'},{m:'pix'},'d2'),
   O(1041,95,'entregue',[I('queijos','Quatro queijos','Grande · Sem borda',62.9,2)],'Centro',{name:'Ana P.',phone:'27999990055'},{m:'cartao'},'d1')];
- return {v:4,seq:1045,store:{name:'Nonna Brasa',whatsapp:'5527999990000',pix:'pedidos@nonnabrasa.com.br',address:'Rua das Palmeiras, 120 — Centro',force:'auto',prep:20,pickup:true,pin:'1234',
+ return {v:5,seq:1045,store:{name:'Nonna Brasa',whatsapp:'5527999990000',pix:'pedidos@nonnabrasa.com.br',address:'Rua das Palmeiras, 120 — Centro',force:'auto',prep:20,pickup:true,pin:'1234',
   hours:[0,1,2,3,4,5,6].map(d=>({on:d!==1,o:'18:00',c:'23:30'}))},
   cats:[{id:'salgadas',name:'Pizzas salgadas'},{id:'doces',name:'Pizzas doces'},{id:'bebidas',name:'Bebidas'}],
   sizes:[{id:'P',name:'Pequena',sl:4,f:.62},{id:'M',name:'Média',sl:6,f:.8},{id:'G',name:'Grande',sl:8,f:1},{id:'F',name:'Família',sl:12,f:1.32}],
@@ -636,7 +641,7 @@ function seed(){
    {id:'c2',code:'FRETEGRATIS',title:'Entrega grátis acima de R$ 90',type:'frete',value:0,min:90,active:true,banner:true},
    {id:'c3',code:'TERCA15',title:'R$ 15 off às terças',type:'fixed',value:15,min:70,active:false,banner:false}]};
 }
-let S=get(K,null);if(!S||S.v!==4){S=seed();put(K,S)}
+let S=get(K,null);if(!S||S.v!==5){S=seed();put(K,S)}
 const save=()=>put(K,S);
 let cart=get(KC,{items:[],coupon:null});
 const saveCart=()=>put(KC,cart);
@@ -654,7 +659,7 @@ function sizePrice(p,p2,z){const base=Math.max(eff(p),p2?eff(p2):0);return z.f==
 function unitPrice(i){const p=prod(i.pid);if(!p)return i.unit||0;if(p.art!=='pizza')return eff(p);
  const z=S.sizes.find(s=>s.id===i.size)||S.sizes[2],b=S.borders.find(x=>x.id===i.border)||S.borders[0];return sizePrice(p,i.pid2?prod(i.pid2):null,z)+(+b.price||0)+extSum(i)}
 function itemName(i){const p=prod(i.pid),p2=i.pid2&&prod(i.pid2);return p2?`½ ${p.name} + ½ ${p2.name}`:p?p.name:i.name}
-function itemDetail(i){const p=prod(i.pid);if(!p||p.art!=='pizza')return i.obs||'';const z=S.sizes.find(s=>s.id===i.size),b=S.borders.find(x=>x.id===i.border);return [z&&z.name,b&&(b.id==='none'?'Sem borda':'Borda '+b.name),...extNames(i),i.obs].filter(Boolean).join(' · ')}
+function itemDetail(i){const p=prod(i.pid);if(!p||p.art!=='pizza')return [i.opt,i.obs].filter(Boolean).join(' · ');const z=S.sizes.find(s=>s.id===i.size),b=S.borders.find(x=>x.id===i.border);return [z&&z.name,b&&(b.id==='none'?'Sem borda':'Borda '+b.name),...extNames(i),i.obs].filter(Boolean).join(' · ')}
 const toMin=s=>{const[a,b]=String(s).split(':');return(+a)*60+(+b||0)};
 function nextOpen(){const now=new Date(),cur=now.getHours()*60+now.getMinutes();
  for(let i=0;i<8;i++){const d=(now.getDay()+i)%7,h=S.store.hours[d];if(!h.on)continue;if(i===0&&toMin(h.o)<=cur)continue;return (i===0?'hoje':i===1?'amanhã':DAYS[d].toLowerCase())+' às '+h.o}return null}
@@ -730,7 +735,7 @@ function renderMenu(){
  reveal();
 }
 function row(p){const pr=eff(p)<p.price;
- return `<button class="it${p.img?'':' noi'}${p.soldout?' off':''}" ${p.soldout?'aria-disabled="true"':''} data-act="open" data-id="${esc(p.id)}"><span class="tx"><b>${esc(p.name)}</b>${p.soldout?'<em>Esgotado hoje</em>':pr?'<em class="hot">Promoção</em>':p.tag?`<em>${esc(p.tag)}</em>`:''}<small>${esc(p.desc)}</small><span class="price num${pr?' promo':''}">${pr?`<s>${brl(p.price)}</s>`:''}${brl(eff(p))}${p.art==='pizza'?'<i> · grande</i>':''}</span></span>${p.img?pic(p):''}</button>`}
+ return `<button class="it${p.img?'':' noi'}${p.soldout?' off':''}" ${p.soldout?'aria-disabled="true"':''} data-act="open" data-id="${esc(p.id)}"><span class="tx"><b>${esc(p.name)}</b>${p.soldout?'<em>Esgotado hoje</em>':pr?'<em class="hot">Promoção</em>':p.tag?`<em>${esc(p.tag)}</em>`:''}<small>${esc((p.opts||[]).length?'Sabores: '+p.opts.join(', '):p.desc)}</small><span class="price num${pr?' promo':''}">${pr?`<s>${brl(p.price)}</s>`:''}${brl(eff(p))}${p.art==='pizza'?'<i> · grande</i>':''}</span></span>${p.img?pic(p):''}</button>`}
 function renderCartCount(){const n=cart.items.reduce((a,i)=>a+i.qty,0),b=$('#cartCount');b.hidden=!n;b.textContent=n;
  const bn=$('#bnN');bn.hidden=!n;bn.textContent=n;$('#bnT').textContent=n?brl(totals().sub):'Carrinho';$('#bnav').classList.toggle('has',n>0)}
 let io;function reveal(){if(reduce||!('IntersectionObserver' in window)){document.querySelectorAll('.rv').forEach(e=>e.classList.add('shown'));return}
@@ -742,14 +747,16 @@ const pizzas=()=>S.products.filter(p=>p.active&&!p.soldout&&p.art==='pizza');
 const extSum=i=>(i.extras||[]).reduce((a,id)=>a+(+((S.extras||[]).find(e=>e.id===id)||{}).price||0),0);
 const extNames=i=>(i.extras||[]).map(id=>((S.extras||[]).find(e=>e.id===id)||{}).name).filter(Boolean).map(n=>'+ '+n);
 function openProduct(id,size){const p=id?prod(id):null;if(id&&(!p||p.soldout))return;
- pm={pid:p?p.id:null,pid2:null,isPizza:!p||p.art==='pizza',size:size||'G',border:'none',extras:[],qty:1,obs:'',fq:''};
+ pm={pid:p?p.id:null,pid2:null,opt:'',isPizza:!p||p.art==='pizza',size:size||'G',border:'none',extras:[],qty:1,obs:'',fq:''};
  layer='pm';openLayer('<div id="pmWrap"></div>');renderPM()}
 const ctrl=(n,a)=>`<div class="qty"><button data-act="pmq" data-d="-1" aria-label="Diminuir quantidade">−</button><span aria-live="polite">${n}</span><button data-act="pmq" data-d="1" aria-label="Aumentar quantidade">+</button></div>${a}`;
 function renderPM(){const w=$('#pmWrap');if(!w)return;const sh=w.closest('.sheet'),sc=sh?sh.scrollTop:0;
  const p=pm.pid&&prod(pm.pid),p2=pm.pid2&&prod(pm.pid2);
- if(!pm.isPizza){w.innerHTML=`<div class="hd"><h2 id="lt">${esc(p.name)}</h2>${X}</div><div class="pmb"><div class="pm-art">${duo(p)}</div><div class="pm-info"><p class="mut" style="margin:0">${esc(p.desc)}</p><p class="price num" style="font-size:24px;margin:14px 0 0">${brl(eff(p))}</p>
-  <label class="fld"><span>Observação</span><textarea rows="2" data-pm="obs" placeholder="Ex.: sabor guaraná">${esc(pm.obs)}</textarea></label></div></div>
-  <div class="ft">${ctrl(pm.qty,`<button class="btn" style="flex:1" data-act="pmadd" data-first>Adicionar · <span class="num">${brl(eff(p)*pm.qty)}</span></button>`)}</div>`;return}
+ if(!pm.isPizza){const os=p.opts||[],need=os.length&&!pm.opt;
+  w.innerHTML=`<div class="hd"><div><h2 id="lt">${esc(p.name)}</h2><p class="mut" style="margin:4px 0 0">${esc(p.desc)}</p></div>${X}</div><div class="pmb"><div class="pm-art">${p.img?duo(p):`<span class="duo noimg" style="display:grid">${esc(p.name[0])}</span>`}</div><div class="pm-info">
+  ${os.length?`<section class="bsec"><div class="bh"><span><b>Escolha o sabor</b><small>Toque em uma opção</small></span><span class="req${pm.opt?' ok':''}">Obrigatório</span></div><div class="seg">${os.map(o=>`<label class="opt"><input type="radio" name="op" value="${esc(o)}" data-pm="opt" ${pm.opt===o?'checked':''}><span><b>${esc(o)}</b><small class="num">${brl(eff(p))}</small></span></label>`).join('')}</div></section>`:`<p class="price num" style="font-size:24px;margin:0">${brl(eff(p))}</p>`}
+  <label class="fld"><span>Observação (opcional)</span><textarea rows="2" data-pm="obs" placeholder="Ex.: sem gelo, com canudo…">${esc(pm.obs)}</textarea></label></div></div>
+  <div class="ft">${ctrl(pm.qty,`<button class="btn" style="flex:1" data-act="pmadd" ${need?'disabled':'data-first'}>${need?'Escolha o sabor':`Adicionar · <span class="num">${brl(eff(p)*pm.qty)}</span>`}</button>`)}</div>`;if(sh)sh.scrollTop=sc;return}
  const z=S.sizes.find(s=>s.id===pm.size)||S.sizes[2],sel=[pm.pid,pm.pid2].filter(Boolean),n=sel.length,unit=n?unitPrice(pm):0,ps=pizzas();
  const minFor=s=>ps.length?Math.min(...ps.map(f=>sizePrice(f,null,s))):0;
  w.innerHTML=`<div class="hd"><div><h2 id="lt">${n?esc(sel.map(id=>prod(id).name).join(' + ')):'Monte sua pizza'}</h2><p class="mut" style="margin:4px 0 0">${esc(z.name)} · ${z.sl} fatias · até 2 sabores</p></div>${X}</div>
@@ -767,10 +774,11 @@ function renderPM(){const w=$('#pmWrap');if(!w)return;const sh=w.closest('.sheet
  applyFq();if(sh)sh.scrollTop=sc}
 function applyFq(){const q=(pm&&pm.fq||'').trim().toLowerCase();document.querySelectorAll('#pmWrap .fr').forEach(r=>{r.hidden=!!q&&!r.dataset.s.includes(q)})}
 function addToCart(){if(pm.isPizza&&!pm.pid){toast('Escolha pelo menos 1 sabor');return}
- const i={key:uid(),pid:pm.pid,pid2:pm.pid2||null,size:pm.size,border:pm.border,extras:[...(pm.extras||[])].sort(),qty:pm.qty,obs:pm.obs.trim()};
- const same=cart.items.find(x=>x.pid===i.pid&&x.pid2===i.pid2&&x.size===i.size&&x.border===i.border&&x.obs===i.obs&&String(x.extras||[])===String(i.extras));
+ const pp=prod(pm.pid);if(!pm.isPizza&&pp&&(pp.opts||[]).length&&!pm.opt){toast('Escolha o sabor');return}
+ const i={key:uid(),pid:pm.pid,pid2:pm.pid2||null,size:pm.size,border:pm.border,extras:[...(pm.extras||[])].sort(),opt:pm.opt||'',qty:pm.qty,obs:pm.obs.trim()};
+ const same=cart.items.find(x=>x.pid===i.pid&&x.pid2===i.pid2&&x.size===i.size&&x.border===i.border&&x.obs===i.obs&&(x.opt||'')===i.opt&&String(x.extras||[])===String(i.extras));
  if(same)same.qty+=i.qty;else cart.items.push(i);saveCart();closeLayer();renderCartCount();
- const b=$('#cartCount');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');toast(`${itemName(i)} no carrinho`)}
+ const b=$('#cartCount');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');toast(`${itemName(i)}${i.opt?' · '+i.opt:''} no carrinho`)}
 /* ---------- carrinho ---------- */
 function openCart(){layer='cart';openLayer('<div id="cartWrap" style="display:contents"></div>','drawer');renderCart()}
 function renderCart(){const w=$('#cartWrap');if(!w)return;const t=totals('entrega',null);
@@ -948,6 +956,7 @@ function productForm(p){const n=!p;p=p||{id:'',cat:pf&&pf.cat||'salgadas',name:'
  <label class="fld"><span>Categoria</span><select name="cat">${S.cats.map(c=>`<option value="${c.id}" ${p.cat===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label></div>
  <label class="fld"><span>Descrição</span><textarea name="desc" rows="2">${esc(p.desc)}</textarea></label>
  <div class="frow"><label class="fld"><span>Preço (R$)</span><input name="price" type="number" step="0.10" min="0" required value="${p.price}"></label><label class="fld"><span>Preço promocional (opcional)</span><input name="promo" type="number" step="0.10" min="0" value="${p.promo??''}"></label><label class="fld"><span>Selo (opcional)</span><input name="tag" value="${esc(p.tag)}" placeholder="Ex.: Nova"></label></div>
+ <label class="fld"><span>Sabores / opções (separe por vírgula)</span><input name="opts" value="${esc((p.opts||[]).join(', '))}" placeholder="Ex.: Cola, Guaraná, Laranja"></label>
  <label class="fld" style="flex-direction:row;align-items:center;gap:12px"><span class="sw"><input type="checkbox" name="pizza" ${p.art==='pizza'?'checked':''} aria-label="É pizza"><span></span></span><span>É pizza (tem tamanho, borda e meio a meio)</span></label>
  <fieldset><legend>Foto</legend><div class="pics"><label><input type="radio" name="img" value="" ${!p.img?'checked':''}><span class="noimg">Sem foto</span></label>${IMGS.map(f=>`<label><input type="radio" name="img" value="${f}" ${p.img===f?'checked':''}><img src="img/${f}" alt="Foto ${f.replace(/\.webp|p-/g,'')}" loading="lazy" width="80" height="80"></label>`).join('')}</div>
  <p class="mut" style="font-size:13.5px;margin:8px 0 0">No site de cada cliente, aqui entra o envio da foto do próprio produto.</p></fieldset>
@@ -965,8 +974,9 @@ function refresh(){const v=view();if(v==='admin')renderAdmin();else if(v==='trac
 
 /* ---------- imersão ---------- */
 function boot(){const L=$('#loader'),imgs=[...document.querySelectorAll('img.pre')],tot=imgs.length;let n=0,done=false;
- const fin=()=>{if(done)return;done=true;booted=true;$('#ldN').textContent='100';$('#ldB').style.width='100%';setTimeout(()=>{L.classList.add('done');if(view()==='site')initFX()},280)};
- const upd=()=>{const pc=Math.round(n/tot*100);$('#ldN').textContent=pc;$('#ldB').style.width=pc+'%';if(n>=tot)fin()};
+ $('#ldName').innerHTML=[...S.store.name].map((c,i)=>`<span style="animation-delay:${i*45}ms">${c===' '?'&nbsp;':esc(c)}</span>`).join('');
+ const fin=()=>{if(done)return;done=true;booted=true;$('#ldN').textContent='100%';$('#ldB').style.width='100%';setTimeout(()=>{L.classList.add('done');if(view()==='site')initFX()},700)};
+ const upd=()=>{const pc=Math.round(n/tot*100);$('#ldN').textContent=pc+'%';$('#ldB').style.width=pc+'%';if(n>=tot)fin()};
  if(view()!=='site'||reduce){L.classList.add('done');booted=true;if(view()==='site')initFX();return}
  imgs.forEach(i=>{if(i.complete)n++;else{const ok=()=>{n++;upd()};i.addEventListener('load',ok,{once:true});i.addEventListener('error',ok,{once:true})}});upd();setTimeout(fin,4500)}
 let fxOn=false;
@@ -1072,7 +1082,7 @@ document.addEventListener('submit',e=>{const f=e.target,k=f.dataset.form;if(!k)r
  if(k==='cnew'){const code=String(d.get('code')).trim().toUpperCase().replace(/\s+/g,'');if(!code)return;if(S.coupons.some(c=>c.code===code)){toast('Já existe um cupom com esse código');return}
   S.coupons.push({id:'c'+uid(),code,title:String(d.get('title')).trim()||code,type:d.get('type'),value:+d.get('value')||0,min:+d.get('min')||0,active:true,banner:true});save();renderAdmin();toast(`Cupom ${code} criado`)}
  if(k==='pf'){const id=f.dataset.id,price=+d.get('price'),promo=d.get('promo')===''?null:+d.get('promo');if(!(price>0)){toast('Informe o preço');return}if(promo!=null&&promo>=price){toast('A promoção precisa ser menor que o preço');return}
-  const data={name:String(d.get('name')).trim(),cat:d.get('cat'),desc:String(d.get('desc')).trim(),price,promo,tag:String(d.get('tag')).trim(),img:d.get('img')||'',art:d.get('pizza')?'pizza':'drink'};
+  const data={name:String(d.get('name')).trim(),cat:d.get('cat'),desc:String(d.get('desc')).trim(),price,promo,tag:String(d.get('tag')).trim(),img:d.get('img')||'',art:d.get('pizza')?'pizza':'drink',opts:String(d.get('opts')||'').split(',').map(x=>x.trim()).filter(Boolean)};
   if(id){Object.assign(prod(id),data)}else{let nid=data.name.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'').slice(0,16)||'p';if(prod(nid))nid+=uid().slice(0,3);S.products.push({id:nid,active:true,soldout:false,...data})}
   save();closeLayer();renderAdmin();toast(id?'Produto atualizado':'Produto cadastrado')}
 });
