@@ -176,7 +176,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 .search{position:relative;flex:0 1 320px}
 .search input{padding-left:42px;border-radius:99px}
 .search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);opacity:.6}
-.cat{margin-top:44px}
+.cat{margin-top:44px;scroll-margin-top:150px}
+@media(max-width:900px){.cat{scroll-margin-top:200px}}
 .cat>h3{font-size:42px;margin-bottom:18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:20px}
 .card{display:flex;flex-direction:column;background:var(--s1);border-radius:24px;overflow:hidden;cursor:pointer;border:0;padding:0;text-align:left;color:var(--ink);transition:transform .3s,box-shadow .3s;position:relative}
@@ -592,7 +593,7 @@ const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const DAYS=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.add('js');
-const IMGS=['p-margherita.webp','p-calabresa.webp','p-pepperoni.webp','p-portuguesa.webp','p-frango.webp','p-queijos.webp','p-rucula.webp','p-especial.webp','p-morango.webp','p-cerveja.webp','queijo.webp','massa.webp'];
+const IMGS=['p-margherita.webp','p-calabresa.webp','p-pepperoni.webp','p-portuguesa.webp','p-frango.webp','p-queijos.webp','p-rucula.webp','p-especial.webp','p-morango.webp','p-cerveja.webp','d-refri2l.webp','d-lata.webp','d-suco.webp','d-agua.webp','queijo.webp','massa.webp'];
 
 /* ---------- dados de exemplo ---------- */
 function seed(){
@@ -608,10 +609,10 @@ function seed(){
   P('queijos','salgadas','Quatro queijos','Muçarela, provolone, parmesão e gorgonzola gratinados na lenha.',62.9,{img:'p-queijos.webp'}),
   P('rucula','salgadas','Rúcula e tomate','Muçarela de búfala, tomate-cereja, abobrinha e rúcula fresca.',59.9,{img:'p-rucula.webp',tag:'Leve'}),
   P('morango','doces','Morango com geleia','Morangos frescos sobre geleia artesanal de frutas vermelhas.',49.9,{img:'p-morango.webp',tag:'Sobremesa'}),
-  D('refri2l','Refrigerante 2 L','Garrafa de 2 litros, bem gelada.',14,['Cola','Cola zero','Guaraná','Laranja','Limão']),
-  D('lata','Refrigerante lata 350 ml','Lata bem gelada.',6.5,['Cola','Cola zero','Guaraná','Laranja','Limão']),
-  D('suco','Suco natural 500 ml','Feito na hora, com a fruta.',9.9,['Laranja','Maracujá','Limão','Abacaxi com hortelã']),
-  D('agua','Água mineral 500 ml','Garrafa de 500 ml.',4,['Sem gás','Com gás']),
+  D('refri2l','Refrigerante 2 L','Garrafa de 2 litros, bem gelada.',14,['Cola','Cola zero','Guaraná','Laranja','Limão'],'d-refri2l.webp'),
+  D('lata','Refrigerante lata 350 ml','Lata bem gelada.',6.5,['Cola','Cola zero','Guaraná','Laranja','Limão'],'d-lata.webp'),
+  D('suco','Suco natural 500 ml','Feito na hora, com a fruta.',9.9,['Laranja','Maracujá','Limão','Abacaxi com hortelã'],'d-suco.webp'),
+  D('agua','Água mineral 500 ml','Garrafa de 500 ml.',4,['Sem gás','Com gás'],'d-agua.webp'),
   D('longneck','Long neck gelada','Garrafa de 355 ml, trincando.',12.9,['Pilsen','Puro malte'],'p-cerveja.webp')
  ];
  const now=Date.now(),m=60000;
@@ -630,7 +631,7 @@ function seed(){
   O(1043,31,'saiu',[I('frango','Frango com Catupiry','Grande · Borda Cheddar',67.9),I('longneck','Long neck gelada','Pilsen',12.9,2)],'Bela Vista',{name:'Bruna L.',phone:'27999990033'},{m:'dinheiro',change:150},'d1'),
   O(1042,70,'entregue',[I('toscana','Toscana','Grande · Sem borda',62.9),I('morango','Morango com geleia','Média · Sem borda',39.9)],'Jardim América',{name:'Diego M.',phone:'27999990044'},{m:'pix'},'d2'),
   O(1041,95,'entregue',[I('queijos','Quatro queijos','Grande · Sem borda',62.9,2)],'Centro',{name:'Ana P.',phone:'27999990055'},{m:'cartao'},'d1')];
- return {v:5,seq:1045,store:{name:'Nonna Brasa',whatsapp:'5527999990000',pix:'pedidos@nonnabrasa.com.br',address:'Rua das Palmeiras, 120 — Centro',force:'auto',prep:20,pickup:true,pin:'1234',
+ return {v:6,seq:1045,store:{name:'Nonna Brasa',whatsapp:'5527999990000',pix:'pedidos@nonnabrasa.com.br',address:'Rua das Palmeiras, 120 — Centro',force:'auto',prep:20,pickup:true,pin:'1234',
   hours:[0,1,2,3,4,5,6].map(d=>({on:d!==1,o:'18:00',c:'23:30'}))},
   cats:[{id:'salgadas',name:'Pizzas salgadas'},{id:'doces',name:'Pizzas doces'},{id:'bebidas',name:'Bebidas'}],
   sizes:[{id:'P',name:'Pequena',sl:4,f:.62},{id:'M',name:'Média',sl:6,f:.8},{id:'G',name:'Grande',sl:8,f:1},{id:'F',name:'Família',sl:12,f:1.32}],
@@ -641,7 +642,7 @@ function seed(){
    {id:'c2',code:'FRETEGRATIS',title:'Entrega grátis acima de R$ 90',type:'frete',value:0,min:90,active:true,banner:true},
    {id:'c3',code:'TERCA15',title:'R$ 15 off às terças',type:'fixed',value:15,min:70,active:false,banner:false}]};
 }
-let S=get(K,null);if(!S||S.v!==5){S=seed();put(K,S)}
+let S=get(K,null);if(!S||S.v!==6){S=seed();put(K,S)}
 const save=()=>put(K,S);
 let cart=get(KC,{items:[],coupon:null});
 const saveCart=()=>put(KC,cart);
@@ -741,6 +742,10 @@ function renderCartCount(){const n=cart.items.reduce((a,i)=>a+i.qty,0),b=$('#car
 let io;function reveal(){if(reduce||!('IntersectionObserver' in window)){document.querySelectorAll('.rv').forEach(e=>e.classList.add('shown'));return}
  io=io||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
  document.querySelectorAll('.rv:not(.shown)').forEach((e,i)=>{e.style.transitionDelay=(i%4)*80+'ms';io.observe(e)})}
+
+let spyT=0;addEventListener('scroll',()=>{if(spyT)return;spyT=requestAnimationFrame(()=>{spyT=0;const cs=[...document.querySelectorAll('#menu .cat')];if(!cs.length)return;let cur=null;
+ for(const c of cs){if(c.getBoundingClientRect().top<230)cur=c.id.replace('cat-','')}
+ if(cur==='destaques')cur='monte';if(cur&&cur!==curCat){curCat=cur;document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.id===cur;b.setAttribute('aria-current',on);if(on)b.scrollIntoView({block:'nearest',inline:'nearest'})})}})},{passive:true});
 /* ---------- produto (montagem estilo app de delivery) ---------- */
 let pm=null;
 const pizzas=()=>S.products.filter(p=>p.active&&!p.soldout&&p.art==='pizza');
