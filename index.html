@@ -308,6 +308,42 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
  #toast{bottom:calc(84px + env(safe-area-inset-bottom))}
  .mbar{top:62px}
 }
+
+/* operação */
+.who{display:flex;align-items:center;gap:10px;margin:0 6px 14px;padding:10px;border-radius:14px;background:var(--s2)}
+.who .av,.drv .av{width:38px;height:38px;border-radius:99px;background:var(--ember);color:var(--onember);display:grid;place-items:center;font-weight:700;flex:none}
+.who small{display:block;color:var(--mut);font-size:12.5px}
+.kpi.hot{background:rgba(255,91,31,.16)}.kpi.hot b{color:var(--ember2)}
+.oc.late{box-shadow:0 0 0 2px #e5484d}
+.redt{color:#ff6b6b}
+.its{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
+.its li{display:flex;gap:8px;align-items:flex-start}
+.its small{display:block;color:var(--mut);font-size:13px}
+.its .obs{display:block;font-style:normal;background:rgba(255,176,46,.16);color:#ffd27a;border-radius:8px;padding:2px 8px;margin-top:3px;font-size:13px;font-weight:700}
+.its.big li{font-size:19px}.its.big small{font-size:15px}.its.big .obs{font-size:15px}
+.kgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.kt{font-family:var(--d);font-weight:400;font-size:34px;text-transform:uppercase;margin:4px 0 12px}
+.kds{background:var(--s1);border-radius:18px;padding:16px;margin-bottom:12px;border-top:6px solid #3f9a44;animation:pop .3s}
+.kds.amb{border-top-color:#ffb02e}.kds.red{border-top-color:#e5484d;box-shadow:0 0 0 2px rgba(229,72,77,.5)}
+.kds .kh{display:flex;justify-content:space-between;align-items:baseline}
+.kds .kh b{font-size:30px;font-family:var(--d);font-weight:400}
+.kds .tm{font-size:24px;font-weight:700}.kds .tm small{font-size:14px;color:var(--mut);font-weight:400}
+.kds.red .tm{color:#ff6b6b}.kds.amb .tm{color:#ffd27a}
+.kds .kmeta{color:var(--mut);font-size:14.5px;margin-top:2px}
+.kds .btn{margin-top:10px;min-height:56px;font-size:18px}
+.prod{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kdsmode .main{padding-top:16px}
+.grp{background:var(--s2);border-radius:14px;padding:12px;margin-bottom:10px}
+.gh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.gh select{width:auto;padding:8px 10px;font-size:14px;border-radius:10px}
+.sp{flex:1}
+.gl{display:flex;align-items:center;gap:8px;padding:7px 0;font-size:14.5px;box-shadow:0 -1px 0 var(--s3)}
+.dcard{background:var(--s1);border-radius:20px;padding:16px;margin-bottom:12px;border-left:5px solid var(--ember)}
+.dcard .ad{font-size:19px;margin:8px 0;line-height:1.35}
+.cob{background:var(--s2);border-radius:12px;padding:10px 12px;font-size:15px}
+.cob.ok{background:rgba(123,214,122,.14);color:var(--basil)}.cob.warn{background:rgba(255,176,46,.14);color:#ffd27a}
+.dcard details{margin-top:8px}.dcard summary{cursor:pointer;color:var(--mut);font-size:14px}
+@media(max-width:900px){.kgrid{grid-template-columns:1fr}.drvmode .side{position:sticky}.who{display:none}}
 /* overlays */
 .ov{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.66);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;overscroll-behavior:contain;animation:fade .2s}
 .sheet{background:var(--s1);border-radius:28px;width:min(1000px,100%);max-height:min(92vh,940px);overflow:auto;overscroll-behavior:contain;box-shadow:0 40px 100px -20px rgba(0,0,0,.9);animation:pop .32s cubic-bezier(.2,.9,.3,1.15)}
@@ -438,6 +474,8 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
 .oc.new{box-shadow:0 0 0 2px var(--ember)}
 .oc .l1{display:flex;justify-content:space-between;gap:8px;align-items:center}
 .oc .l1 b{font-size:16px}
+.oc .l1{flex-wrap:wrap}.oc .chip{white-space:normal}
+.cob b{display:inline}
 .oc ul{margin:8px 0;padding-left:18px}
 .oc .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
 .oc select{padding:7px 9px;font-size:14px;border-radius:10px}
@@ -558,7 +596,7 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
   <div><h4>Endereço</h4><p id="fAddr"></p></div>
   <div><h4>Horários</h4><p id="fHours"></p></div>
   <div><h4>WhatsApp</h4><p><a id="fWa" href="#" target="_blank" rel="noopener"></a></p></div>
-  <div><h4>Para a loja</h4><p><a href="#admin">Área do lojista</a></p></div>
+  <div><h4>Para a loja</h4><p><a href="#admin">Área da equipe</a></p></div>
  </div>
  <div class="legal"><span>Site modelo de demonstração: nome, preços e bairros são de exemplo. Imagens: Freepik.</span><span>Feito pela Growthfy Tech</span></div>
 </footer>
@@ -620,29 +658,35 @@ function seed(){
   {id:'z1',name:'Centro',fee:5,tmin:25,tmax:35,min:30,on:true},{id:'z2',name:'Vila Nova',fee:7,tmin:30,tmax:40,min:35,on:true},
   {id:'z3',name:'Jardim América',fee:8,tmin:30,tmax:45,min:35,on:true},{id:'z4',name:'Bela Vista',fee:9,tmin:35,tmax:50,min:40,on:true},
   {id:'z5',name:'São José',fee:10,tmin:40,tmax:55,min:40,on:true},{id:'z6',name:'Distrito Industrial',fee:12,tmin:45,tmax:60,min:50,on:true}];
- const drivers=[{id:'d1',name:'Carlos',vehicle:'Moto · ABC-1D23'},{id:'d2',name:'Juliana',vehicle:'Moto · QWE-4R56'},{id:'d3',name:'Pedro',vehicle:'Bicicleta'}];
- const O=(id,minAgo,status,items,zone,cli,pay,drv)=>{const at=now-minAgo*m,z=zones.find(x=>x.name===zone);const sub=items.reduce((a,i)=>a+i.unit*i.qty,0);
-  const flow=['novo','preparo','forno','saiu','entregue'],hist=[];flow.slice(0,flow.indexOf(status)+1).forEach((s,i)=>hist.push({s,at:at+i*9*m}));
-  return {id,at,status,hist,items,sub,disc:0,fee:z.fee,total:sub+z.fee,coupon:null,mode:'entrega',zone:{name:z.name,fee:z.fee,tmin:z.tmin,tmax:z.tmax},addr:{street:'Rua dos Ipês',num:String(100+id%90),comp:'',ref:''},cli,pay,drv,eta:at+(20+z.tmax)*m,demo:true}};
- const I=(pid,name,detail,unit,qty=1)=>({key:uid(),pid,name,detail,unit,qty});
+ const staff=[{id:'u1',name:'Marcos',role:'dono',pin:'1234',on:true},{id:'u2',name:'Paula',role:'atendente',pin:'1111',on:true},{id:'u3',name:'Rafa',role:'cozinha',pin:'2222',on:true},
+  {id:'d1',name:'Carlos',role:'entregador',pin:'3333',vehicle:'Moto · ABC-1D23',on:true},{id:'d2',name:'Juliana',role:'entregador',pin:'4444',vehicle:'Moto · QWE-4R56',on:true},{id:'d3',name:'Pedro',role:'entregador',pin:'5555',vehicle:'Bicicleta',on:true}];
+ const nm=id=>(staff.find(x=>x.id===id)||{}).name;
+ const O=(id,minAgo,status,items,zone,cli,pay,drv,mode='entrega',off=[2,13,21,25,48])=>{const at=now-minAgo*m,z=zones.find(x=>x.name===zone);const sub=items.reduce((a,i)=>a+i.unit*i.qty,0);
+  const fl=mode==='retirada'?['novo','preparo','forno','pronto','entregue']:['novo','preparo','forno','pronto','saiu','entregue'],oo=mode==='retirada'?[0,off[0],off[1],off[2],off[3]]:[0,...off];
+  const by={novo:'Cliente',preparo:'Paula',forno:'Rafa',pronto:'Rafa',saiu:nm(drv)||'Paula',entregue:nm(drv)||'Paula'};
+  const hist=fl.slice(0,fl.indexOf(status)+1).map((s,i)=>({s,at:at+oo[i]*m,by:by[s]}));const fee=mode==='entrega'?z.fee:0;
+  return {id,at,status,hist,items,sub,disc:0,fee,total:sub+fee,coupon:null,mode,zone:mode==='entrega'?{name:z.name,fee:z.fee,tmin:z.tmin,tmax:z.tmax}:null,addr:mode==='entrega'?{street:['Rua dos Ipês','Av. Brasil','Rua São Paulo','Rua das Flores'][id%4],num:String(100+id%90),comp:id%3?'':'Casa 2',ref:id%2?'':'Perto da praça'}:null,cli,pay,paid:pay.m==='pix'&&status!=='novo',drv,eta:at+(3+12+8+(mode==='entrega'?z.tmax:0))*m,demo:true}};
+ const I=(pid,name,detail,unit,qty=1,pid2=null)=>({key:uid(),pid,pid2,name,detail,unit,qty});
  const orders=[
-  O(1045,3,'novo',[I('pepperoni','Pepperoni','Grande · Borda Catupiry',73.9),I('refri2l','Refrigerante 2 L','Guaraná',14)],'Vila Nova',{name:'Marina S.',phone:'27999990011'},{m:'pix'},null),
-  O(1044,14,'forno',[I('calabresa','½ Calabresa da Nonna + ½ Margherita','Família · Sem borda',72.9)],'Centro',{name:'Rafael T.',phone:'27999990022'},{m:'cartao'},null),
-  O(1043,31,'saiu',[I('frango','Frango com Catupiry','Grande · Borda Cheddar',67.9),I('longneck','Long neck gelada','Pilsen',12.9,2)],'Bela Vista',{name:'Bruna L.',phone:'27999990033'},{m:'dinheiro',change:150},'d1'),
-  O(1042,70,'entregue',[I('toscana','Toscana','Grande · Sem borda',62.9),I('morango','Morango com geleia','Média · Sem borda',39.9)],'Jardim América',{name:'Diego M.',phone:'27999990044'},{m:'pix'},'d2'),
-  O(1041,95,'entregue',[I('queijos','Quatro queijos','Grande · Sem borda',62.9,2)],'Centro',{name:'Ana P.',phone:'27999990055'},{m:'cartao'},'d1')];
- return {v:6,seq:1045,store:{name:'Nonna Brasa',whatsapp:'5527999990000',pix:'pedidos@nonnabrasa.com.br',address:'Rua das Palmeiras, 120 — Centro',force:'auto',half:'media',onlyZones:false,defFee:10,defTmin:40,defTmax:60,defMin:40,prep:20,pickup:true,pin:'1234',
+  O(1046,2,'novo',[I('pepperoni','Pepperoni','Grande · Borda Catupiry',73.9),I('refri2l','Refrigerante 2 L','Guaraná',14)],'Vila Nova',{name:'Marina S.',phone:'27999990011'},{m:'pix'},null),
+  O(1045,9,'preparo',[I('calabresa','½ Calabresa da Nonna + ½ Margherita','Família · Sem borda',66.4,1,'margherita'),I('lata','Refrigerante lata 350 ml','Cola',6.5,2)],'Centro',{name:'Rafael T.',phone:'27999990022'},{m:'cartao'},null,'entrega',[3,13,21,25,48]),
+  O(1044,17,'forno',[I('frango','Frango com Catupiry','Grande · Borda Cheddar · + Bacon',77.9),I('queijos','Quatro queijos','Média · Sem borda',50.9)],'Bela Vista',{name:'Bruna L.',phone:'27999990033'},{m:'dinheiro',change:200},null,'entrega',[2,10,21,25,48]),
+  O(1043,26,'pronto',[I('margherita','Margherita','Grande · Sem borda',54.9),I('suco','Suco natural 500 ml','Laranja',9.9)],'Centro',{name:'Diego M.',phone:'27999990044'},{m:'pix'},null,'entrega',[2,11,18,22,40]),
+  O(1042,38,'saiu',[I('especial','Nonna Especial','Grande · Borda Catupiry',76.9),I('longneck','Long neck gelada','Pilsen',12.9,2)],'Jardim América',{name:'Ana P.',phone:'27999990055'},{m:'dinheiro',change:120},'d1','entrega',[2,12,20,26,50]),
+  O(1041,85,'entregue',[I('toscana','Toscana','Grande · Sem borda',62.9),I('morango','Morango com geleia','Média · Sem borda',39.9)],'São José',{name:'Lucas F.',phone:'27999990066'},{m:'pix'},'d2','entrega',[2,13,22,27,52]),
+  O(1040,120,'entregue',[I('queijos','Quatro queijos','Grande · Sem borda',62.9,2)],'Centro',{name:'Carla R.',phone:'27999990077'},{m:'cartao'},null,'retirada',[3,12,20,31,40])];
+ return {v:7,seq:1046,store:{name:'Nonna Brasa',whatsapp:'5527999990000',pix:'pedidos@nonnabrasa.com.br',address:'Rua das Palmeiras, 120 — Centro',force:'auto',half:'media',sla:{accept:3,prep:12,oven:8,wait:5},driverFee:5,onlyZones:false,defFee:10,defTmin:40,defTmax:60,defMin:40,prep:20,pickup:true,pin:'1234',
   hours:[0,1,2,3,4,5,6].map(d=>({on:d!==1,o:'18:00',c:'23:30'}))},
   cats:[{id:'salgadas',name:'Pizzas salgadas'},{id:'doces',name:'Pizzas doces'},{id:'bebidas',name:'Bebidas'}],
   sizes:[{id:'P',name:'Pequena',sl:4,f:.62},{id:'M',name:'Média',sl:6,f:.8},{id:'G',name:'Grande',sl:8,f:1},{id:'F',name:'Família',sl:12,f:1.32}],
   borders:[{id:'none',name:'Sem borda',price:0},{id:'catupiry',name:'Catupiry',price:9},{id:'cheddar',name:'Cheddar',price:9},{id:'chocolate',name:'Chocolate',price:11}],
   extras:[{id:'x1',name:'Muçarela extra',price:10},{id:'x2',name:'Bacon',price:10},{id:'x3',name:'Catupiry',price:8},{id:'x4',name:'Calabresa',price:9},{id:'x5',name:'Cheddar',price:8}],
-  products,zones,drivers,orders,
+  products,zones,staff,orders,
   coupons:[{id:'c1',code:'BEMVINDO10',title:'10% no primeiro pedido',type:'percent',value:10,min:50,active:true,banner:true},
    {id:'c2',code:'FRETEGRATIS',title:'Entrega grátis acima de R$ 90',type:'frete',value:0,min:90,active:true,banner:true},
    {id:'c3',code:'TERCA15',title:'R$ 15 off às terças',type:'fixed',value:15,min:70,active:false,banner:false}]};
 }
-let S=get(K,null);if(!S||S.v!==6){S=seed();put(K,S)}
+let S=get(K,null);if(!S||S.v!==7){S=seed();put(K,S)}
 const save=()=>put(K,S);
 let cart=get(KC,{items:[],coupon:null});
 const saveCart=()=>put(KC,cart);
@@ -840,7 +884,7 @@ function validate(){const e={};const t=totals(co.mode,co.zone);
  if(co.step===2){if(co.name.trim().length<2)e.name='Como podemos te chamar?';if(co.phone.replace(/\D/g,'').length<10)e.phone='Esse número parece incompleto. Use DDD + número.'}
  co.err=e;return !Object.keys(e).length}
 function placeOrder(){const t=totals(co.mode,co.zone),now=Date.now(),oi=openInfo(),z=t.z;
- const o={id:++S.seq,at:now,status:'novo',hist:[{s:'novo',at:now}],items:cart.items.map(i=>({...i,name:itemName(i),detail:itemDetail(i),unit:unitPrice(i)})),
+ const o={id:++S.seq,at:now,status:'novo',hist:[{s:'novo',at:now,by:'Cliente (site)'}],items:cart.items.map(i=>({...i,name:itemName(i),detail:itemDetail(i),unit:unitPrice(i)})),
   sub:t.sub,disc:t.disc,fee:t.fee,total:t.total,coupon:t.disc||(cart.coupon&&!t.cerr)?cart.coupon:null,mode:co.mode,
   zone:co.mode==='entrega'?{name:z.name,fee:z.fee,tmin:z.tmin,tmax:z.tmax}:null,addr:co.mode==='entrega'?{street:co.street.trim(),num:co.num.trim(),comp:co.comp.trim(),ref:co.ref.trim()}:null,
   cli:{name:co.name.trim(),phone:co.phone.replace(/\D/g,'')},pay:{m:co.pay,change:co.pay==='dinheiro'&&co.change?+String(co.change).replace(',','.'):null},drv:null,
@@ -849,60 +893,155 @@ function placeOrder(){const t=totals(co.mode,co.zone),now=Date.now(),oi=openInfo
  const mine=get(KM,[]);mine.unshift(o.id);put(KM,mine.slice(0,20));
  cart={items:[],coupon:null};saveCart();closeLayer();renderCartCount();trackSel=o.id;location.hash='pedido';toast('Pedido enviado para a cozinha!')}
 
-/* ---------- acompanhamento ---------- */
-const FLOW=['novo','preparo','forno','saiu','entregue'];
-const SL=(s,mode)=>({novo:'Recebido',preparo:'Em preparo',forno:'No forno',saiu:mode==='retirada'?'Pronto para retirar':'Saiu para entrega',entregue:mode==='retirada'?'Retirado':'Entregue',cancelado:'Cancelado'})[s];
-const SH=(o)=>({novo:o.sched?`Agendado para ${o.sched}`:'Recebemos seu pedido',preparo:'Sua pizza está sendo montada',forno:'Assando no forno a lenha',saiu:o.mode==='retirada'?'Pode vir buscar!':'O entregador está a caminho',entregue:'Bom apetite!',cancelado:'Pedido cancelado'})[o.status];
+
+/* ---------- fluxo do pedido (operação) ---------- */
+const FLOW=['novo','preparo','forno','pronto','saiu','entregue'];
+const flowOf=o=>o.mode==='retirada'?['novo','preparo','forno','pronto','entregue']:FLOW;
+const SL=(s,mode)=>({novo:'Recebido',preparo:'Confirmado',forno:'No forno',pronto:mode==='retirada'?'Pronto p/ retirar':'Pronto',saiu:'Saiu p/ entrega',entregue:mode==='retirada'?'Retirado':'Entregue',cancelado:'Cancelado'})[s];
+const SH=o=>({novo:o.sched?`Agendado para ${o.sched}`:'Aguardando a pizzaria confirmar',preparo:'Confirmado! Montando sua pizza',forno:'Assando no forno a lenha',pronto:o.mode==='retirada'?'Pode vir buscar!':'Pronto, saindo para entrega',saiu:'O entregador está a caminho',entregue:'Bom apetite!',cancelado:'Pedido cancelado'})[o.status];
 const PAY={pix:'Pix',cartao:'Cartão na entrega',dinheiro:'Dinheiro'};
+const ROLE={dono:'Dono',atendente:'Atendente',cozinha:'Cozinha',entregador:'Entregador'};
+const REASONS=['Fora da área de entrega','Ingrediente em falta','Loja fechando','Cliente desistiu','Pedido duplicado','Pagamento não confirmado','Outro motivo'];
+const drivers=()=>(S.staff||[]).filter(x=>x.role==='entregador'&&x.on!==false);
+const staffBy=id=>(S.staff||[]).find(x=>x.id===id);
+const sla=()=>Object.assign({accept:3,prep:12,oven:8,wait:5},S.store.sla||{});
+const tAt=(o,s)=>{const h=[...o.hist].reverse().find(h=>h.s===s);return h?h.at:null};
+const mins=ms=>Math.max(0,Math.round(ms/60000));
+const today=o=>new Date(o.at).toDateString()===new Date().toDateString();
+const ago=t=>{const m=mins(Date.now()-t);return m<60?m+' min':Math.floor(m/60)+'h'+String(m%60).padStart(2,'0')};
+const active=o=>!['entregue','cancelado'].includes(o.status);
+const isLate=o=>active(o)&&o.eta&&Date.now()>o.eta;
+const stageMeta=o=>({novo:sla().accept,preparo:sla().prep,forno:sla().oven,pronto:sla().wait})[o.status];
+const stageLate=o=>{const m=stageMeta(o),t=tAt(o,o.status);return m&&t?mins(Date.now()-t)>=m:false};
+function setStatus(o,s,extra={}){o.status=s;o.hist.push({s,at:Date.now(),by:user?user.name:'Cliente',...extra});
+ if(s==='preparo')o.eta=Date.now()+(sla().prep+sla().oven+(o.mode==='entrega'?(+o.zone.tmax||40):0))*60000;
+ if(s==='saiu')o.eta=Date.now()+Math.max(10,(+o.zone.tmax||40)-5)*60000;
+ save()}
+function mapUrl(o){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(`${o.addr.street}, ${o.addr.num} - ${o.zone.name}`)}
+const waUrl=(phone,msg='')=>'https://wa.me/55'+String(phone).replace(/\D/g,'').replace(/^55/,'')+(msg?'?text='+encodeURIComponent(msg):'');
+let actx;function beep(n=2){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();for(let i=0;i<n;i++){const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=i%2?1175:880;o.connect(g);g.connect(actx.destination);const t=actx.currentTime+i*.22;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.2);o.start(t);o.stop(t+.21)}}catch(e){}}
+function askReason(title){return new Promise(res=>{const d=document.createElement('div');d.className='ask';
+ d.innerHTML=`<div role="alertdialog" aria-modal="true" aria-label="Motivo"><p></p><div class="seg" style="grid-template-columns:1fr;margin-bottom:16px">${REASONS.map((r,i)=>`<label class="opt"><input type="radio" name="rs" value="${esc(r)}" ${i?'':'checked'}><span><b>${esc(r)}</b></span></label>`).join('')}</div><div class="r"><button class="btn ghost sm" data-no>Voltar</button><button class="btn sm" data-ok>Confirmar cancelamento</button></div></div>`;
+ d.querySelector('p').textContent=title;document.body.append(d);const done=v=>{d.remove();res(v)};
+ d.querySelector('[data-ok]').onclick=()=>done(d.querySelector('input:checked').value);d.querySelector('[data-no]').onclick=()=>done(null)})}
+
+/* ---------- acompanhamento do cliente ---------- */
 let trackSel=null;
 function renderTrack(){const st=S.store;document.querySelectorAll('#track .bn').forEach(e=>e.textContent=st.name);
  const mine=get(KM,[]),list=S.orders.filter(o=>mine.includes(o.id));let o=S.orders.find(x=>x.id===trackSel)||list[0];
  const B=$('#trkBody');
  const lookup=`<form data-form="look" style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap"><label class="sr" for="lk">Número do pedido</label><input id="lk" name="n" inputmode="numeric" placeholder="Número do pedido, ex.: 1043" style="flex:1 1 220px"><button class="btn ghost">Buscar pedido</button></form>`;
- if(!o){B.innerHTML=`<h1 style="font-size:clamp(32px,5vw,56px)">Acompanhe seu pedido</h1><p class="mut">Assim que você fizer um pedido por aqui, ele aparece nesta tela com cada etapa, do forno até a sua porta.</p><a class="btn" href="#cardapio">Fazer um pedido</a>${lookup}`;return}
- const idx=FLOW.indexOf(o.status),wa=st.whatsapp.replace(/\D/g,''),d=S.drivers.find(x=>x.id===o.drv);
- const msg=encodeURIComponent(`Olá! Sobre o pedido #${o.id} (${o.cli.name}).`);
+ if(!o){B.innerHTML=`<h1 style="font-size:clamp(40px,6vw,64px)">Acompanhe seu pedido</h1><p class="mut">Assim que você fizer um pedido, ele aparece aqui com cada etapa, do forno até a sua porta.</p><a class="btn" href="#cardapio">Fazer um pedido</a>${lookup}`;return}
+ const fl=flowOf(o),idx=fl.indexOf(o.status),wa=st.whatsapp.replace(/\D/g,''),d=staffBy(o.drv);
+ const cancel=o.status==='cancelado'?(o.hist.find(h=>h.s==='cancelado')||{}):null;
  B.innerHTML=`<div class="trk-hd"><div><p style="margin:0 0 6px;opacity:.9">Pedido <span class="num">#${o.id}</span> · ${hm(o.at)}</p><h1>${esc(SH(o))}</h1></div>
- ${o.status==='cancelado'?'':o.status==='entregue'?`<div class="eta">${o.mode==='retirada'?'Retirado':'Entregue'}<b class="num">${hm((o.hist.find(h=>h.s==='entregue')||{}).at||Date.now())}</b></div>`:`<div class="eta">${o.mode==='retirada'?'Pronto por volta de':'Previsão de chegada'}<b class="num">${hm(o.eta)}</b></div>`}</div>
- ${o.status==='cancelado'?`<p class="note warn" style="margin-top:20px">Este pedido foi cancelado pela loja. Qualquer dúvida, chame no WhatsApp.</p>`:`<ol class="tl">${FLOW.map((s,i)=>{const h=o.hist.find(x=>x.s===s);return `<li class="${i<idx||o.status==='entregue'?'done':i===idx?'cur done':''}">${SL(s,o.mode)}${h?`<small class="num">${hm(h.at)}</small>`:''}</li>`}).join('')}</ol>`}
+ ${o.status==='cancelado'?'':o.status==='entregue'?`<div class="eta">${o.mode==='retirada'?'Retirado':'Entregue'} às<b class="num">${hm(tAt(o,'entregue')||Date.now())}</b></div>`:o.status==='novo'?`<div class="eta">Previsão<b class="num" style="font-size:28px">após confirmar</b></div>`:`<div class="eta">${o.mode==='retirada'?'Pronto por volta de':'Previsão de chegada'}<b class="num">${hm(o.eta)}</b></div>`}</div>
+ ${cancel?`<p class="note warn" style="margin-top:20px">Este pedido foi cancelado${cancel.reason?`: <b>${esc(cancel.reason)}</b>`:''}. Qualquer dúvida, chame no WhatsApp.</p>`:`<ol class="tl" style="grid-template-columns:repeat(${fl.length},minmax(0,1fr))">${fl.map((s,i)=>{const t=tAt(o,s);return `<li class="${i<idx||o.status==='entregue'?'done':i===idx?'cur done':''}">${SL(s,o.mode)}${t?`<small class="num">${hm(t)}</small>`:''}</li>`}).join('')}</ol>`}
  <div class="trk-grid">
- ${o.status==='saiu'&&o.mode==='entrega'&&d?`<div class="box"><h3>Quem está levando</h3><div class="drv"><span class="av">${esc(d.name[0])}</span><div><b>${esc(d.name)}</b><br><span class="mut">${esc(d.vehicle)}</span></div><svg class="moto" width="46" height="30" viewBox="0 0 46 30" aria-hidden="true" style="margin-left:auto"><circle cx="9" cy="22" r="6" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="37" cy="22" r="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M9 22h14l6-10h8l-2 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="14" y="4" width="12" height="9" rx="2" fill="#c8321f"/></svg></div></div>`:''}
+ ${o.status==='saiu'&&d?`<div class="box"><h3>Quem está levando</h3><div class="drv"><span class="av">${esc(d.name[0])}</span><div><b>${esc(d.name)}</b><br><span class="mut">${esc(d.vehicle||'Entregador')}</span></div><svg class="moto" width="46" height="30" viewBox="0 0 46 30" aria-hidden="true" style="margin-left:auto"><circle cx="9" cy="22" r="6" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="37" cy="22" r="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M9 22h14l6-10h8l-2 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="14" y="4" width="12" height="9" rx="2" fill="#ff5b1f"/></svg></div></div>`:''}
  <div class="box"><h3>${o.mode==='retirada'?'Retirada':'Entrega'}</h3>${o.mode==='retirada'?`<p style="margin:0">${esc(st.address)}</p>`:`<p style="margin:0">${esc(o.addr.street)}, ${esc(o.addr.num)}${o.addr.comp?' — '+esc(o.addr.comp):''}<br><span class="mut">${esc(o.zone.name)}${o.addr.ref?' · '+esc(o.addr.ref):''}</span></p>`}</div>
  <div class="box"><h3>Itens</h3>${o.items.map(i=>`<p style="margin:0 0 4px">${i.qty}× ${esc(i.name)}<br><small class="mut">${esc(i.detail)}</small></p>`).join('')}
  <div class="tot" style="padding-bottom:0">${o.disc?`<div><span>Desconto</span><span class="num">− ${brl(o.disc)}</span></div>`:''}<div><span>Entrega</span><span class="num">${o.fee?brl(o.fee):'Grátis'}</span></div><div class="g"><span>Total</span><span class="num">${brl(o.total)}</span></div></div>
- <p class="mut" style="margin:6px 0 0">${PAY[o.pay.m]}${o.pay.change?` · troco para ${brl(o.pay.change)}`:''}</p></div>
- <div class="box"><h3>Precisa falar com a loja?</h3><p style="margin:0 0 12px">${esc(fmtPhone(wa))}</p><a class="btn sm" href="https://wa.me/${wa}?text=${msg}" target="_blank" rel="noopener">Chamar no WhatsApp</a></div></div>
+ <p class="mut" style="margin:6px 0 0">${PAY[o.pay.m]}${o.pay.m==='pix'?(o.paid?' · pagamento confirmado':' · aguardando confirmação da loja'):''}${o.pay.change?` · troco para ${brl(o.pay.change)}`:''}</p></div>
+ <div class="box"><h3>Precisa falar com a loja?</h3><p style="margin:0 0 12px">${esc(fmtPhone(wa))}</p><a class="btn sm" href="https://wa.me/${wa}?text=${encodeURIComponent(`Olá! Sobre o pedido #${o.id} (${o.cli.name}).`)}" target="_blank" rel="noopener">Chamar no WhatsApp</a></div></div>
  ${list.length>1?`<div style="margin-top:24px"><label class="fld"><span>Seus pedidos neste aparelho</span><select data-act-change="pickorder">${list.map(x=>`<option value="${x.id}" ${x.id===o.id?'selected':''}>#${x.id} · ${new Date(x.at).toLocaleDateString('pt-BR')} ${hm(x.at)} · ${SL(x.status,x.mode)}</option>`).join('')}</select></label></div>`:''}
- <p class="note" style="margin-top:24px">Esta tela atualiza sozinha. No modelo de demonstração, abra a <a href="#admin">Área do lojista</a> em outra aba e avance o pedido para ver a mudança aqui.</p>${lookup}`}
+ <p class="note" style="margin-top:24px">Esta tela atualiza sozinha. Na demonstração, abra a <a href="#admin">Área da equipe</a> em outra aba e avance o pedido para ver a mudança aqui.</p>${lookup}`}
 
-/* ---------- painel do lojista ---------- */
-let atab='pedidos',authed=false,seen=new Set(S.orders.map(o=>o.id)),pf=null;
-try{authed=sessionStorage.getItem('fdv_adm')==='1'}catch(e){}
-const today=o=>new Date(o.at).toDateString()===new Date().toDateString();
-const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/60000));return m<60?m+' min':Math.floor(m/60)+'h'+String(m%60).padStart(2,'0')};
+/* ---------- área da equipe ---------- */
+let atab=null,user=null,seen=new Set(S.orders.map(o=>o.id)),pf=null,authed=false;
+try{const u=sessionStorage.getItem('nb_user');user=u?staffBy(u):null;authed=!!user}catch(e){}
+const TABS={atendimento:['Atendimento','dono atendente'],cozinha:['Cozinha','dono atendente cozinha'],entregas:['Entregas','dono atendente'],entregador:['Minhas entregas','entregador'],resumo:['Resumo do dia','dono'],cardapio:['Cardápio','dono atendente'],promocoes:['Promoções','dono'],entrega:['Bairros e taxas','dono'],equipe:['Equipe e metas','dono'],loja:['Loja','dono']};
+const canSee=t=>!!user&&!!TABS[t]&&TABS[t][1].split(' ').includes(user.role);
+const firstTab=()=>({dono:'atendimento',atendente:'atendimento',cozinha:'cozinha',entregador:'entregador'})[user.role];
 function renderAdmin(){const A=$('#admin');
- if(!authed){A.innerHTML=`<div class="login"><form data-form="login"><h1 style="font-size:32px">Área do lojista</h1><p class="mut">${esc(S.store.name)}</p><label class="fld"><span>PIN de acesso</span><input name="pin" type="password" inputmode="numeric" autocomplete="current-password" data-first required></label><p class="mut" style="font-size:13.5px">Demonstração: o PIN é <b>1234</b>.</p><button class="btn wide" style="margin-top:6px">Entrar no painel</button><p style="text-align:center;margin:14px 0 0"><a href="#inicio">Voltar ao site</a></p></form></div>`;setTimeout(()=>{const i=A.querySelector('input');i&&i.focus()},30);return}
- const nNovo=S.orders.filter(o=>o.status==='novo').length;
- const tabs=[['pedidos','Pedidos',nNovo],['resumo','Resumo'],['cardapio','Cardápio'],['promocoes','Promoções'],['entrega','Entrega'],['loja','Loja']];
- A.innerHTML=`<div class="adm"><nav class="side" aria-label="Painel"><a class="brand" href="#inicio"><img src="img/hero.webp" alt="" width="34" height="34" class="spin"><span>${esc(S.store.name)}</span></a>
- ${tabs.map(([id,n,c])=>`<button data-act="atab" data-id="${id}" aria-current="${atab===id}">${n}${c?`<span class="cnt">${c}</span>`:''}</button>`).join('')}
- <span class="sp"></span><button data-act="viewsite">Ver o site</button><button data-act="logout">Sair</button></nav><main class="main" id="amain">${(AT[atab]||AT.pedidos)()}</main></div>`}
-const AT={
- pedidos(){const cols=[['novo','Novos'],['preparo','Em preparo'],['forno','No forno'],['saiu','Saiu / pronto'],['entregue','Concluídos hoje']];const oi=openInfo();
-  return `<div class="mhd"><div><h1>Pedidos</h1><p class="mut" style="margin:4px 0 0">Avance cada pedido pelo botão do cartão. O cliente vê a mudança na hora.</p></div><span class="chip ${oi.open?'ok':'no'}">${esc(oi.label)}</span></div>
-  <div class="kb">${cols.map(([s,n])=>{const os=S.orders.filter(o=>s==='entregue'?(['entregue','cancelado'].includes(o.status)&&today(o)):o.status===s);
-   return `<section class="col" aria-label="${n}"><h2>${n}<span class="num">${os.length}</span></h2>${os.map(ocard).join('')||'<p class="mut" style="padding:6px;font-size:14px">Nenhum pedido aqui.</p>'}</section>`}).join('')}</div>`},
- resumo(){const td=S.orders.filter(o=>today(o)&&o.status!=='cancelado'),fat=td.reduce((a,o)=>a+o.total,0),and=S.orders.filter(o=>['novo','preparo','forno','saiu'].includes(o.status)).length;
-  const done=td.filter(o=>o.status==='entregue'),avg=done.length?Math.round(done.reduce((a,o)=>{const h=o.hist.find(x=>x.s==='entregue');return a+(h?h.at-o.at:0)},0)/done.length/60000):0;
-  const tp={};td.forEach(o=>o.items.forEach(i=>{const k=i.name.replace(/^½ /,'');tp[k]=(tp[k]||0)+i.qty}));const top=Object.entries(tp).sort((a,b)=>b[1]-a[1]).slice(0,6),mx=top[0]?top[0][1]:1;
-  const bz={};td.forEach(o=>{const k=o.zone?o.zone.name:'Retirada';bz[k]=(bz[k]||0)+o.total});const zz=Object.entries(bz).sort((a,b)=>b[1]-a[1]),mz=zz[0]?zz[0][1]:1;
-  const pg={};td.forEach(o=>pg[PAY[o.pay.m]]=(pg[PAY[o.pay.m]]||0)+1);
-  return `<div class="mhd"><div><h1>Resumo de hoje</h1><p class="mut" style="margin:4px 0 0">${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</p></div></div>
-  <div class="kpis"><div class="kpi"><small>Faturamento</small><b>${brl(fat)}</b></div><div class="kpi"><small>Pedidos</small><b>${td.length}</b></div><div class="kpi"><small>Ticket médio</small><b>${brl(td.length?fat/td.length:0)}</b></div><div class="kpi"><small>Em andamento</small><b>${and}</b></div><div class="kpi"><small>Tempo médio até entregar</small><b>${avg?avg+' min':'—'}</b></div></div>
-  <div class="trk-grid"><div class="panel"><h2>Mais vendidos</h2><div class="bars">${top.map(([n,q])=>`<div><span style="background:none;height:auto;overflow:visible;white-space:nowrap;text-overflow:ellipsis;overflow:hidden">${esc(n)}</span><span><i style="width:${q/mx*100}%"></i></span><b class="num">${q}</b></div>`).join('')||'<p class="mut">Sem vendas hoje ainda.</p>'}</div></div>
-  <div class="panel"><h2>Faturamento por bairro</h2><div class="bars">${zz.map(([n,v])=>`<div><span style="background:none;height:auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(n)}</span><span><i style="width:${v/mz*100}%"></i></span><b class="num">${brl(v)}</b></div>`).join('')||'<p class="mut">Sem vendas hoje ainda.</p>'}</div></div>
-  <div class="panel"><h2>Formas de pagamento</h2><div class="bars">${Object.entries(pg).map(([n,q])=>`<div><span style="background:none;height:auto">${esc(n)}</span><span><i style="width:${q/td.length*100}%"></i></span><b class="num">${q}</b></div>`).join('')||'<p class="mut">Sem vendas hoje ainda.</p>'}</div></div></div>
-  <p class="mut" style="font-size:13.5px">Os pedidos iniciais (#1041 a #1045) são de exemplo, para o painel não começar vazio.</p>`},
+ if(user&&!staffBy(user.id))user=null;
+ if(!user){A.innerHTML=`<div class="login"><form data-form="login"><h1 style="font-size:40px">Área da equipe</h1><p class="mut" style="margin:6px 0 0">${esc(S.store.name)} · cada pessoa entra com o seu PIN e vê só a sua tela.</p><label class="fld"><span>Seu PIN</span><input name="pin" type="password" inputmode="numeric" autocomplete="current-password" required></label><button class="btn wide" style="margin-top:14px">Entrar</button>
+  <div class="note" style="margin-top:16px;font-size:14px"><b>PINs da demonstração</b><br>${(S.staff||[]).filter(x=>x.on!==false).map(x=>`${esc(ROLE[x.role])} ${esc(x.name)}: <b class="num">${esc(x.pin)}</b>`).join('<br>')}</div><p style="text-align:center;margin:14px 0 0"><a href="#inicio">Voltar ao site</a></p></form></div>`;setTimeout(()=>{const i=A.querySelector('input');i&&i.focus()},30);return}
+ if(!canSee(atab))atab=firstTab();
+ const cnt={atendimento:S.orders.filter(o=>o.status==='novo').length,cozinha:S.orders.filter(o=>['preparo','forno'].includes(o.status)).length,entregas:S.orders.filter(o=>o.status==='pronto'&&o.mode==='entrega').length,entregador:S.orders.filter(o=>o.status==='pronto'&&o.mode==='entrega'&&!o.drv).length};
+ const sc=$('#amain')?.scrollTop;
+ A.innerHTML=`<div class="adm${atab==='cozinha'?' kdsmode':''}${user.role==='entregador'?' drvmode':''}"><nav class="side" aria-label="Painel"><a class="brand" href="#inicio"><img src="img/hero.webp" alt="" width="34" height="34" class="spin"><span>${esc(S.store.name)}</span></a>
+ <div class="who"><span class="av">${esc(user.name[0])}</span><span><b>${esc(user.name)}</b><small>${ROLE[user.role]}</small></span></div>
+ ${Object.keys(TABS).filter(canSee).map(id=>`<button data-act="atab" data-id="${id}" aria-current="${atab===id}">${TABS[id][0]}${cnt[id]?`<span class="cnt">${cnt[id]}</span>`:''}</button>`).join('')}
+ <span class="sp"></span><button data-act="viewsite">Ver o site</button><button data-act="logout">Sair</button></nav><main class="main" id="amain">${(AT[atab]||AT.atendimento)()}</main></div>`}
+const itemsHtml=(o,big)=>`<ul class="its${big?' big':''}">${o.items.map(x=>{const d=String(x.detail||'').split(' · ');return `<li><b>${x.qty}×</b> <span><b>${esc(x.name)}</b>${x.detail?`<small>${esc(d.filter(p=>!(x.obs&&p===x.obs)).join(' · '))}</small>`:''}${x.obs?`<em class="obs">Obs.: ${esc(x.obs)}</em>`:''}</span></li>`}).join('')}</ul>`;
+const payLine=o=>o.pay.m==='pix'?(o.paid?'<span class="chip ok">Pix confirmado</span>':'<span class="chip no">Pix a confirmar</span>'):o.pay.m==='dinheiro'?`<span class="chip">Dinheiro${o.pay.change?` · troco p/ ${brl(o.pay.change)}`:''}</span>`:'<span class="chip">Cartão na entrega</span>';
+function ocard(o){const ent=o.mode==='entrega',late=isLate(o),sl=stageLate(o),t=tAt(o,o.status),d=staffBy(o.drv);
+ let acts='';
+ if(o.status==='novo')acts=`<button class="btn sm" data-op="go" data-to="preparo" data-id="${o.id}">Aceitar e mandar p/ cozinha</button>`;
+ else if(o.status==='preparo')acts=`<button class="btn sm ghost" data-op="go" data-to="forno" data-id="${o.id}">Foi pro forno</button>`;
+ else if(o.status==='forno')acts=`<button class="btn sm ghost" data-op="go" data-to="pronto" data-id="${o.id}">Marcar pronto</button>`;
+ else if(o.status==='pronto')acts=ent?`<select data-drvsel="${o.id}" aria-label="Entregador do pedido ${o.id}"><option value="">Entregador…</option>${drivers().map(x=>`<option value="${x.id}" ${o.drv===x.id?'selected':''}>${esc(x.name)}${S.orders.some(y=>y.status==='saiu'&&y.drv===x.id)?' (em rota)':''}</option>`).join('')}</select><button class="btn sm" data-op="dispatch" data-id="${o.id}">Despachar</button>`:`<button class="btn sm" data-op="go" data-to="entregue" data-id="${o.id}">Cliente retirou</button>`;
+ else if(o.status==='saiu')acts=`<span class="mut" style="font-size:13px">com ${esc(d?d.name:'?')} há ${ago(t)}</span><button class="btn sm ghost" data-op="go" data-to="entregue" data-id="${o.id}">Confirmar entrega</button>`;
+ return `<article class="oc${o.status==='novo'?' new':''}${late?' late':''}"><div class="l1"><b class="num">#${o.id}</b><span class="num mut">${hm(o.at)}${active(o)?` · ${SL(o.status,o.mode).toLowerCase()} há <b class="${sl?'redt':''}">${ago(t||o.at)}</b>`:''}</span></div>
+ <div style="margin-top:4px"><b>${esc(o.cli.name)}</b> · ${ent?esc(o.zone.name):'<span class="chip">Retirada</span>'}${o.sched?' <span class="chip">Agendado</span>':''}${late?' <span class="chip no">Atrasado</span>':''}</div>
+ ${itemsHtml(o)}
+ <div class="l1">${payLine(o)}<b class="num">${brl(o.total)}</b></div>
+ ${ent?`<div class="mut" style="margin-top:6px;font-size:13.5px">${esc(o.addr.street)}, ${esc(o.addr.num)}${o.addr.comp?' — '+esc(o.addr.comp):''}${o.addr.ref?' · '+esc(o.addr.ref):''}</div>`:''}
+ ${o.status==='cancelado'?`<div class="acts"><span class="chip no">Cancelado</span><small class="mut">${esc((o.hist.find(h=>h.s==='cancelado')||{}).reason||'')}</small></div>`:o.status==='entregue'?`<div class="acts"><span class="chip ok">${SL('entregue',o.mode)} ${hm(tAt(o,'entregue'))}</span>${d?`<small class="mut">por ${esc(d.name)}</small>`:''}</div>`:`<div class="acts">${acts}
+ ${o.pay.m==='pix'&&!o.paid?`<button class="btn sm ghost" data-op="paid" data-id="${o.id}">Confirmar Pix</button>`:''}
+ ${ent?`<a class="lk" href="${mapUrl(o)}" target="_blank" rel="noopener">Mapa</a>`:''}<a class="lk" href="${waUrl(o.cli.phone,`Olá ${o.cli.name}! Aqui é da ${S.store.name}, sobre o pedido #${o.id}.`)}" target="_blank" rel="noopener">WhatsApp</a>
+ ${['novo','preparo','forno','pronto'].includes(o.status)?`<button class="lnk" data-op="cancel" data-id="${o.id}" style="margin-left:auto">${o.status==='novo'?'Recusar':'Cancelar'}</button>`:''}</div>`}</article>`}
+
+const kpiRow=a=>`<div class="kpis">${a.map(([n,v,c])=>`<div class="kpi${c?' '+c:''}"><small>${n}</small><b>${v}</b></div>`).join('')}</div>`;
+const flavorCount=os=>{const c={};os.forEach(o=>o.items.forEach(i=>{const p=prod(i.pid);if(!p||p.art!=='pizza')return;const fl=i.pid2?[i.pid,i.pid2]:[i.pid];fl.forEach(id=>{const n=(prod(id)||{}).name||id;c[n]=(c[n]||0)+i.qty/fl.length})}));return Object.entries(c).sort((a,b)=>b[1]-a[1])};
+const fmtQ=n=>String(Math.round(n*10)/10).replace('.',',');
+const AV={
+ atendimento(){const os=S.orders;const cols=[['novo','Novos',o=>o.status==='novo'],['coz','Na cozinha',o=>['preparo','forno'].includes(o.status)],['pronto','Prontos',o=>o.status==='pronto'],['saiu','Em rota',o=>o.status==='saiu'],['fim','Concluídos hoje',o=>['entregue','cancelado'].includes(o.status)&&today(o)]];
+  const late=os.filter(isLate).length,oi=openInfo();
+  return `<div class="mhd"><div><h1>Atendimento</h1><p class="mut" style="margin:4px 0 0">Aceite o pedido, confirme o Pix e acompanhe até a entrega. Pedido novo toca um aviso.</p></div><span class="chip ${oi.open?'ok':'no'}">${esc(oi.label)}</span></div>
+  ${kpiRow([['Aguardando aceite',os.filter(o=>o.status==='novo').length,os.some(o=>o.status==='novo')?'hot':''],['Na cozinha',os.filter(o=>['preparo','forno'].includes(o.status)).length],['Prontos esperando',os.filter(o=>o.status==='pronto').length],['Em rota',os.filter(o=>o.status==='saiu').length],['Atrasados',late,late?'hot':'']])}
+  <div class="kb">${cols.map(([k,n,f])=>{const l=os.filter(f).sort((a,b)=>k==='fim'?b.at-a.at:a.at-b.at);return `<section class="col" aria-label="${n}"><h2>${n}<span class="num">${l.length}</span></h2>${l.map(ocard).join('')||'<p class="mut" style="padding:6px;font-size:14px">Nenhum pedido aqui.</p>'}</section>`}).join('')}</div>`},
+ cozinha(){const q=S.orders.filter(o=>o.status==='preparo').sort((a,b)=>tAt(a,'preparo')-tAt(b,'preparo')),f=S.orders.filter(o=>o.status==='forno').sort((a,b)=>tAt(a,'forno')-tAt(b,'forno'));
+  const kc=(o,next,lbl)=>{const t=tAt(o,o.status),m=mins(Date.now()-t),meta=stageMeta(o),cls=m>=meta?'red':m>=meta*.7?'amb':'grn';
+   return `<article class="kds ${cls}"><div class="kh"><b class="num">#${o.id}</b><span class="tm num">${m} min<small> / meta ${meta}</small></span></div><div class="kmeta">${o.mode==='entrega'?`Entrega · ${esc(o.zone.name)}`:'Retirada no balcão'} · ${esc(o.cli.name)}${o.sched?' · agendado':''}</div>${itemsHtml(o,true)}<button class="btn wide" data-op="go" data-to="${next}" data-id="${o.id}">${lbl}</button></article>`};
+  const pc=flavorCount(q);
+  return `<div class="mhd"><div><h1>Cozinha</h1><p class="mut" style="margin:4px 0 0">Mais antigo primeiro. Verde no tempo, amarelo perto da meta, vermelho atrasado.</p></div></div>
+  ${pc.length?`<div class="panel prod"><b>Para montar agora:</b> ${pc.map(([n,q])=>`<span class="chip">${fmtQ(q)} ${esc(n)}</span>`).join(' ')}<small class="mut"> (meio a meio conta ½)</small></div>`:''}
+  <div class="kgrid"><section><h2 class="kt">A preparar <span class="num">${q.length}</span></h2>${q.map(o=>kc(o,'forno','Colocar no forno')).join('')||'<p class="mut">Nada para preparar. 🙌</p>'}</section>
+  <section><h2 class="kt">No forno <span class="num">${f.length}</span></h2>${f.map(o=>kc(o,'pronto','Pronto ✓')).join('')||'<p class="mut">Forno livre.</p>'}</section></div>`},
+ entregas(){const ready=S.orders.filter(o=>o.status==='pronto'&&o.mode==='entrega').sort((a,b)=>a.at-b.at),road=S.orders.filter(o=>o.status==='saiu');
+  const groups={};ready.forEach(o=>(groups[o.zone.name]=groups[o.zone.name]||[]).push(o));
+  const dsel=k=>`<select data-grpsel="${esc(k)}" aria-label="Entregador para ${esc(k)}"><option value="">Escolher entregador…</option>${drivers().map(x=>{const n=S.orders.filter(y=>y.status==='saiu'&&y.drv===x.id).length;return `<option value="${x.id}">${esc(x.name)}${n?` (em rota · ${n})`:' (livre)'}</option>`}).join('')}</select>`;
+  const td=S.orders.filter(o=>o.status==='entregue'&&today(o)&&o.mode==='entrega');
+  return `<div class="mhd"><div><h1>Entregas</h1><p class="mut" style="margin:4px 0 0">Pedidos prontos agrupados por bairro: mande juntos com o mesmo entregador.</p></div></div>
+  <div class="panel"><h2>Prontos para sair <span class="mut num" style="font-weight:400">· ${ready.length}</span></h2>${Object.keys(groups).length?Object.entries(groups).map(([k,l])=>`<div class="grp"><div class="gh"><b>${esc(k)}</b><span class="mut">${l.length} pedido${l.length>1?'s':''} · esperando há ${ago(Math.min(...l.map(o=>tAt(o,'pronto'))))}</span><span class="sp"></span>${dsel(k)}<button class="btn sm" data-op="dispatchgrp" data-zone="${esc(k)}">Enviar ${l.length>1?'todos':''}</button></div>${l.map(o=>`<div class="gl"><b class="num">#${o.id}</b> ${esc(o.cli.name)} · ${esc(o.addr.street)}, ${esc(o.addr.num)}<span class="sp"></span>${payLine(o)} <b class="num">${brl(o.total)}</b></div>`).join('')}</div>`).join(''):'<p class="mut" style="margin:0">Nenhum pedido pronto esperando.</p>'}</div>
+  <div class="panel"><h2>Na rua agora <span class="mut num" style="font-weight:400">· ${road.length}</span></h2>${road.length?road.map(o=>{const d=staffBy(o.drv),late=isLate(o);return `<div class="drv" style="padding:8px 0"><span class="av">${esc(d?d.name[0]:'?')}</span><div style="flex:1"><b>${esc(d?d.name:'Sem entregador')}</b> · #${o.id} ${late?'<span class="chip no">Atrasado</span>':''}<br><span class="mut">${esc(o.addr.street)}, ${esc(o.addr.num)} — ${esc(o.zone.name)} · saiu há ${ago(tAt(o,'saiu'))} · previsão ${hm(o.eta)}</span></div><a class="btn sm ghost" href="${mapUrl(o)}" target="_blank" rel="noopener">Mapa</a></div>`}).join(''):'<p class="mut" style="margin:0">Ninguém na rua.</p>'}</div>
+  <div class="panel"><h2>Acerto do dia com os entregadores</h2><p class="mut" style="margin:0 0 10px">Taxa por entrega: ${brl(S.store.driverFee||0)} (muda em Equipe e metas).</p><table class="tbl stk"><thead><tr><th>Entregador</th><th>Situação</th><th>Entregas hoje</th><th>Tempo médio na rua</th><th>Taxas a pagar</th><th>Dinheiro com ele</th></tr></thead><tbody>
+  ${drivers().map(x=>{const mine=td.filter(o=>o.drv===x.id),rd=mine.map(o=>tAt(o,'entregue')-tAt(o,'saiu')).filter(v=>v>0),n=S.orders.filter(o=>o.status==='saiu'&&o.drv===x.id).length,cash=mine.filter(o=>o.pay.m==='dinheiro').reduce((a,o)=>a+o.total,0);
+   return `<tr><td class="full"><b>${esc(x.name)}</b></td><td>${n?`<span class="chip no">Em rota (${n})</span>`:'<span class="chip ok">Livre</span>'}</td><td class="num">${mine.length}</td><td class="num">${rd.length?mins(rd.reduce((a,b)=>a+b,0)/rd.length)+' min':'—'}</td><td class="num">${brl(mine.length*(+S.store.driverFee||0))}</td><td class="num">${brl(cash)}</td></tr>`}).join('')}</tbody></table></div>`},
+ entregador(){const me=user.id,mine=S.orders.filter(o=>o.status==='saiu'&&o.drv===me),avail=S.orders.filter(o=>o.status==='pronto'&&o.mode==='entrega'&&(!o.drv||o.drv===me)).sort((a,b)=>a.at-b.at),done=S.orders.filter(o=>o.status==='entregue'&&o.drv===me&&today(o));
+  const cobrar=o=>o.pay.m==='pix'?(o.paid?'<div class="cob ok">Pix já pago. Não cobrar.</div>':'<div class="cob warn">Pix ainda não confirmado pela loja. Confirme antes de entregar.</div>'):o.pay.m==='cartao'?`<div class="cob">Levar maquininha · cobrar <b>${brl(o.total)}</b></div>`:`<div class="cob">Cobrar <b>${brl(o.total)}</b> em dinheiro${o.pay.change?` · levar troco de <b>${brl(o.pay.change-o.total)}</b> (para ${brl(o.pay.change)})`:''}</div>`;
+  const addr=o=>`<p class="ad"><b>${esc(o.addr.street)}, ${esc(o.addr.num)}</b>${o.addr.comp?' — '+esc(o.addr.comp):''}<br>${esc(o.zone.name)}${o.addr.ref?` · ${esc(o.addr.ref)}`:''}</p>`;
+  const groups={};avail.forEach(o=>(groups[o.zone.name]=groups[o.zone.name]||[]).push(o));
+  return `<div class="mhd"><div><h1>Olá, ${esc(user.name)}</h1><p class="mut" style="margin:4px 0 0">${mine.length?`Você tem ${mine.length} entrega${mine.length>1?'s':''} em rota.`:'Você está livre.'}</p></div></div>
+  ${kpiRow([['Entregas hoje',done.length],['Taxas a receber',brl(done.length*(+S.store.driverFee||0))],['Dinheiro com você',brl(done.filter(o=>o.pay.m==='dinheiro').reduce((a,o)=>a+o.total,0))]])}
+  <h2 class="kt">Em rota com você</h2>${mine.map(o=>`<article class="dcard"><div class="l1"><b class="num">#${o.id} · ${esc(o.cli.name)}</b><span class="num mut">saiu há ${ago(tAt(o,'saiu'))}</span></div>${addr(o)}${cobrar(o)}<details><summary>Ver itens (${o.items.reduce((a,i)=>a+i.qty,0)})</summary>${itemsHtml(o)}</details>
+   <div class="acts"><a class="btn sm ghost" href="${mapUrl(o)}" target="_blank" rel="noopener">Abrir rota</a><a class="btn sm ghost" href="${waUrl(o.cli.phone,`Olá ${o.cli.name}! Sou o entregador da ${S.store.name}, estou a caminho com o seu pedido #${o.id}.`)}" target="_blank" rel="noopener">WhatsApp</a><span class="mut num" style="font-size:13px">${esc(fmtPhone(o.cli.phone))}</span></div>
+   <button class="btn wide" style="margin-top:12px;min-height:56px" data-op="deliver" data-id="${o.id}">Entreguei</button></article>`).join('')||'<p class="mut">Nenhuma entrega em rota.</p>'}
+  <h2 class="kt" style="margin-top:26px">Prontos para pegar</h2>${Object.keys(groups).length?Object.entries(groups).map(([k,l])=>`<div class="panel"><div class="gh"><b>${esc(k)}</b><span class="mut">${l.length} pedido${l.length>1?'s':''}</span><span class="sp"></span>${l.length>1?`<button class="btn sm" data-op="takegrp" data-zone="${esc(k)}">Pegar os ${l.length}</button>`:''}</div>${l.map(o=>`<div class="gl" style="flex-wrap:wrap"><span><b class="num">#${o.id}</b> ${esc(o.addr.street)}, ${esc(o.addr.num)} · ${esc(o.cli.name)}</span><span class="sp"></span><button class="btn sm" data-op="take" data-id="${o.id}">Pegar e sair</button></div>`).join('')}</div>`).join(''):'<p class="mut">Nenhum pedido pronto agora. Quando a cozinha terminar, aparece aqui.</p>'}
+  ${done.length?`<h2 class="kt" style="margin-top:26px">Entregues hoje</h2><div class="panel">${done.map(o=>`<div class="gl"><b class="num">#${o.id}</b> ${esc(o.zone.name)} · ${hm(tAt(o,'entregue'))}<span class="sp"></span>${PAY[o.pay.m]} <b class="num">${brl(o.total)}</b></div>`).join('')}</div>`:''}`},
+ resumo(){const td=S.orders.filter(today),ok=td.filter(o=>o.status!=='cancelado'),fat=ok.reduce((a,o)=>a+o.total,0),canc=td.filter(o=>o.status==='cancelado'),dl=td.filter(o=>o.status==='entregue');
+  const st=[['Para aceitar','novo','preparo',sla().accept],['Preparo','preparo','forno',sla().prep],['Forno','forno','pronto',sla().oven],['Esperando entregador','pronto','saiu',sla().wait],['Na rua','saiu','entregue',null]];
+  const avg=(a,b)=>{const v=td.map(o=>{const x=tAt(o,a),y=tAt(o,b);return x&&y?y-x:null}).filter(v=>v!=null&&v>=0);return v.length?v.reduce((p,c)=>p+c,0)/v.length/60000:null};
+  const tot=dl.map(o=>tAt(o,'entregue')-o.at),onT=dl.filter(o=>!o.eta||tAt(o,'entregue')<=o.eta+60000).length;
+  const tp=flavorCount(ok).slice(0,6),mx=tp[0]?tp[0][1]:1;const bz={};ok.forEach(o=>{const k=o.zone?o.zone.name:'Retirada';bz[k]=(bz[k]||0)+o.total});const zz=Object.entries(bz).sort((a,b)=>b[1]-a[1]),mz=zz[0]?zz[0][1]:1;
+  const mxs=Math.max(1,...st.map(([n,a,b,m])=>Math.max(avg(a,b)||0,m||0)));
+  return `<div class="mhd"><div><h1>Resumo do dia</h1><p class="mut" style="margin:4px 0 0">${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</p></div></div>
+  ${kpiRow([['Faturamento',brl(fat)],['Pedidos',ok.length],['Ticket médio',brl(ok.length?fat/ok.length:0)],['Tempo médio até entregar',tot.length?mins(tot.reduce((a,b)=>a+b,0)/tot.length)+' min':'—'],['Entregues no prazo',dl.length?Math.round(onT/dl.length*100)+'%':'—'],['Cancelados',canc.length,canc.length?'hot':'']])}
+  <div class="trk-grid"><div class="panel"><h2>Onde o tempo vai (média por etapa)</h2><div class="bars">${st.map(([n,a,b,m])=>{const v=avg(a,b);return `<div><span style="background:none;height:auto;overflow:visible">${n}</span><span><i style="width:${(v||0)/mxs*100}%;${m&&v>m?'background:#e5484d':''}"></i></span><b class="num">${v==null?'—':Math.round(v)+' min'}${m?`<small class="mut"> / ${m}</small>`:''}</b></div>`}).join('')}</div><p class="mut" style="font-size:13px;margin:10px 0 0">Barra vermelha: etapa acima da meta. Metas em Equipe e metas.</p></div>
+  <div class="panel"><h2>Mais pedidos (sabores)</h2><div class="bars">${tp.map(([n,q])=>`<div><span style="background:none;height:auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(n)}</span><span><i style="width:${q/mx*100}%"></i></span><b class="num">${fmtQ(q)}</b></div>`).join('')||'<p class="mut">Sem vendas hoje.</p>'}</div></div>
+  <div class="panel"><h2>Faturamento por bairro</h2><div class="bars">${zz.map(([n,v])=>`<div><span style="background:none;height:auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(n)}</span><span><i style="width:${v/mz*100}%"></i></span><b class="num">${brl(v)}</b></div>`).join('')||'<p class="mut">Sem vendas hoje.</p>'}</div></div>
+  <div class="panel"><h2>Cancelamentos</h2>${canc.length?canc.map(o=>{const h=o.hist.find(x=>x.s==='cancelado')||{};return `<div class="gl"><b class="num">#${o.id}</b> ${esc(h.reason||'Sem motivo')}<span class="sp"></span><small class="mut">por ${esc(h.by||'?')} às ${hm(h.at)}</small></div>`}).join(''):'<p class="mut" style="margin:0">Nenhum cancelamento hoje.</p>'}</div></div>
+  <div class="panel"><h2>Linha do tempo dos pedidos de hoje</h2><table class="tbl stk"><thead><tr><th>Pedido</th><th>Recebido</th><th>Aceito</th><th>Forno</th><th>Pronto</th><th>Saiu</th><th>Entregue</th><th>Total</th></tr></thead><tbody>${td.sort((a,b)=>b.at-a.at).map(o=>{const c=s=>{const h=[...o.hist].reverse().find(x=>x.s===s);return h?`${hm(h.at)}<small class="mut" style="display:block">${esc(h.by||'')}</small>`:'—'};return `<tr><td class="full"><b class="num">#${o.id}</b> ${esc(o.cli.name)} ${o.status==='cancelado'?'<span class="chip no">Cancelado</span>':isLate(o)?'<span class="chip no">Atrasado</span>':''}</td><td class="num">${hm(o.at)}</td><td class="num">${c('preparo')}</td><td class="num">${c('forno')}</td><td class="num">${c('pronto')}</td><td class="num">${o.mode==='retirada'?'retirada':c('saiu')}</td><td class="num">${c('entregue')}</td><td class="num">${dl.includes(o)?mins(tAt(o,'entregue')-o.at)+' min':'—'}</td></tr>`}).join('')}</tbody></table></div>
+  <p class="mut" style="font-size:13.5px">Os pedidos iniciais (#1040 a #1046) são de exemplo, para o painel não começar vazio.</p>`},
+ equipe(){const s=sla();return `<div class="mhd"><div><h1>Equipe e metas</h1><p class="mut" style="margin:4px 0 0">Cada pessoa entra com o próprio PIN e vê só a tela da sua função.</p></div><button class="btn" data-op="staffnew">Adicionar pessoa</button></div>
+  <div class="panel"><h2>Pessoas</h2><table class="tbl stk"><thead><tr><th>Nome</th><th>Função</th><th>PIN</th><th>Veículo (entregador)</th><th>Ativo</th><th></th></tr></thead><tbody>${(S.staff||[]).map(x=>`<tr><td class="full"><input value="${esc(x.name)}" data-ed="staff.name" data-id="${x.id}" aria-label="Nome"></td><td><select data-ed="staff.role" data-id="${x.id}" aria-label="Função">${Object.entries(ROLE).map(([k,v])=>`<option value="${k}" ${x.role===k?'selected':''}>${v}</option>`).join('')}</select></td><td><input value="${esc(x.pin)}" inputmode="numeric" data-ed="staff.pin" data-id="${x.id}" aria-label="PIN" style="width:90px"></td><td><input value="${esc(x.vehicle||'')}" data-ed="staff.vehicle" data-id="${x.id}" aria-label="Veículo" ${x.role==='entregador'?'':'disabled'}></td><td><label class="sw"><input type="checkbox" ${x.on!==false?'checked':''} data-ed="staff.on" data-id="${x.id}" aria-label="Ativo"><span></span></label></td><td>${x.id===user.id?'<small class="mut">você</small>':`<button class="lnk" data-op="staffdel" data-id="${x.id}">Excluir</button>`}</td></tr>`).join('')}</tbody></table></div>
+  <div class="panel"><h2>Metas de tempo por etapa</h2><p class="mut" style="margin:0">Passou da meta, o pedido fica vermelho na tela da cozinha e do atendimento.</p><div class="frow">
+  <label class="fld"><span>Aceitar o pedido (min)</span><input type="number" min="1" value="${s.accept}" data-ed="sla.accept"></label><label class="fld"><span>Preparo (min)</span><input type="number" min="1" value="${s.prep}" data-ed="sla.prep"></label><label class="fld"><span>Forno (min)</span><input type="number" min="1" value="${s.oven}" data-ed="sla.oven"></label><label class="fld"><span>Esperar entregador (min)</span><input type="number" min="1" value="${s.wait}" data-ed="sla.wait"></label></div></div>
+  <div class="panel"><h2>Pagamento dos entregadores</h2><label class="fld" style="max-width:260px"><span>Taxa por entrega (R$)</span><input type="number" step="0.5" min="0" value="${S.store.driverFee||0}" data-ed="store.driverFee"></label></div>`}
+};
+const AT={...AV,
  cardapio(){return `<div class="mhd"><div><h1>Cardápio</h1><p class="mut" style="margin:4px 0 0">Troque preço e promoção direto na tabela. Salva sozinho.</p></div><button class="btn" data-act="pnew">Novo produto</button></div>
   ${S.cats.map(c=>{const ps=S.products.filter(p=>p.cat===c.id);return `<div class="panel"><h2>${esc(c.name)} <span class="mut num" style="font-weight:400">· ${ps.length}</span></h2>${ps.length?`<table class="tbl stk"><thead><tr><th></th><th>Produto</th><th>Preço${c.id==='salgadas'||c.id==='doces'?' (grande)':''}</th><th>Promoção</th><th>No site</th><th>Esgotado</th><th></th></tr></thead><tbody>
   ${ps.map(p=>`<tr><td class="th">${thumb(p)}</td><td class="full"><b>${esc(p.name)}</b><br><small class="mut">${esc(p.desc)}</small></td>
@@ -927,9 +1066,7 @@ const AT={
   <label class="fld"><span>Pedido mínimo (R$)</span><input name="min" type="number" step="1" min="0" value="0"></label>
   <button class="btn" style="margin-top:14px">Criar cupom</button></form></div>
   <div class="panel"><h2>Preços promocionais</h2><p class="mut" style="margin:0">Para promoção de um sabor (ex.: “Calabresa a R$ 44,90”), preencha a coluna Promoção na aba <button class="lnk" data-act="atab" data-id="cardapio">Cardápio</button>. Ele ganha o selo e entra na faixa de promoções automaticamente.</p></div>`},
- entrega(){const rota=S.orders.filter(o=>o.status==='saiu'&&o.mode==='entrega');
-  return `<div class="mhd"><div><h1>Entrega</h1><p class="mut" style="margin:4px 0 0">Bairros, taxas, tempo e quem está na rua agora.</p></div></div>
-  <div class="panel"><h2>Na rua agora <span class="mut num" style="font-weight:400">· ${rota.length}</span></h2>${rota.length?rota.map(o=>{const d=S.drivers.find(x=>x.id===o.drv),h=o.hist.find(x=>x.s==='saiu');return `<div class="drv" style="padding:8px 0"><span class="av">${esc(d?d.name[0]:'?')}</span><div style="flex:1"><b>${esc(d?d.name:'Sem entregador')}</b> · pedido #${o.id}<br><span class="mut">${esc(o.addr.street)}, ${esc(o.addr.num)} — ${esc(o.zone.name)} · saiu há ${h?ago(h.at):'—'}</span></div><a class="btn sm ghost" href="${mapUrl(o)}" target="_blank" rel="noopener">Rota no mapa</a></div>`}).join(''):'<p class="mut" style="margin:0">Nenhuma entrega em andamento.</p>'}</div>
+ entrega(){return `<div class="mhd"><div><h1>Bairros e taxas</h1><p class="mut" style="margin:4px 0 0">Taxa, tempo e pedido mínimo por bairro.</p></div></div>
   <div class="panel"><h2>Bairros atendidos</h2><table class="tbl stk"><thead><tr><th>Bairro</th><th>Taxa (R$)</th><th>Tempo mín.</th><th>Tempo máx.</th><th>Pedido mínimo</th><th>Ativo</th><th></th></tr></thead><tbody>
   ${S.zones.map(z=>`<tr><td class="full"><input value="${esc(z.name)}" data-ed="zone.name" data-id="${z.id}" aria-label="Nome do bairro"></td><td><input type="number" step="0.5" min="0" value="${z.fee}" data-ed="zone.fee" data-id="${z.id}" aria-label="Taxa"></td><td><input type="number" min="0" value="${z.tmin}" data-ed="zone.tmin" data-id="${z.id}" aria-label="Tempo mínimo em minutos"></td><td><input type="number" min="0" value="${z.tmax}" data-ed="zone.tmax" data-id="${z.id}" aria-label="Tempo máximo em minutos"></td><td><input type="number" min="0" value="${z.min}" data-ed="zone.min" data-id="${z.id}" aria-label="Pedido mínimo"></td>
   <td><label class="sw"><input type="checkbox" ${z.on?'checked':''} data-ed="zone.on" data-id="${z.id}" aria-label="Entregar em ${esc(z.name)}"><span></span></label></td><td><button class="lnk" data-act="zdel" data-id="${z.id}">Excluir</button></td></tr>`).join('')}</tbody></table>
@@ -937,8 +1074,6 @@ const AT={
   <div class="panel"><h2>Outros bairros</h2><p class="mut" style="margin:0 0 10px">O cliente digita o bairro. Se não estiver na lista acima, vale esta taxa.</p>
   <label class="fld" style="flex-direction:row;align-items:center;gap:12px;margin-top:0"><span class="sw"><input type="checkbox" ${S.store.onlyZones?'checked':''} data-ed="store.onlyZones" aria-label="Entregar só nos bairros cadastrados"><span></span></span><span>Entregar só nos bairros cadastrados</span></label>
   ${S.store.onlyZones?'':`<div class="frow"><label class="fld"><span>Taxa (R$)</span><input type="number" step="0.5" min="0" value="${S.store.defFee}" data-ed="store.defFee"></label><label class="fld"><span>Tempo mín. (min)</span><input type="number" min="0" value="${S.store.defTmin}" data-ed="store.defTmin"></label><label class="fld"><span>Tempo máx. (min)</span><input type="number" min="0" value="${S.store.defTmax}" data-ed="store.defTmax"></label><label class="fld"><span>Pedido mínimo (R$)</span><input type="number" min="0" value="${S.store.defMin}" data-ed="store.defMin"></label></div>`}</div>
-  <div class="panel"><h2>Entregadores</h2><table class="tbl stk"><thead><tr><th>Nome</th><th>Veículo / placa</th><th>Situação</th><th></th></tr></thead><tbody>${S.drivers.map(d=>{const n=S.orders.filter(o=>o.drv===d.id&&o.status==='saiu').length;return `<tr><td><input value="${esc(d.name)}" data-ed="drv.name" data-id="${d.id}" aria-label="Nome"></td><td><input value="${esc(d.vehicle)}" data-ed="drv.vehicle" data-id="${d.id}" aria-label="Veículo"></td><td>${n?`<span class="chip no">Em rota (${n})</span>`:'<span class="chip ok">Disponível</span>'}</td><td><button class="lnk" data-act="ddel" data-id="${d.id}">Excluir</button></td></tr>`}).join('')}</tbody></table>
-  <button class="btn sm ghost" style="margin-top:12px" data-act="dnew">Adicionar entregador</button></div>
   <div class="panel"><h2>Retirada e preparo</h2><div class="frow"><label class="fld"><span>Tempo de preparo (min)</span><input type="number" min="5" value="${S.store.prep}" data-ed="store.prep"></label>
   <label class="fld" style="flex-direction:row;align-items:center;gap:12px;margin-top:38px"><span class="sw"><input type="checkbox" ${S.store.pickup?'checked':''} data-ed="store.pickup" aria-label="Aceitar retirada no balcão"><span></span></span><span>Aceitar retirada no balcão</span></label></div></div>`},
  loja(){const st=S.store;return `<div class="mhd"><div><h1>Loja</h1><p class="mut" style="margin:4px 0 0">Dados que aparecem no site e no pedido.</p></div></div>
@@ -946,24 +1081,29 @@ const AT={
   <div class="panel"><h2>Preço da pizza meio a meio</h2><div class="seg" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">${[['media','Metade de cada sabor','Ex.: R$ 59,90 + R$ 72,90 = R$ 66,40'],['maior','Preço do sabor mais caro','Ex.: R$ 59,90 + R$ 72,90 = R$ 72,90']].map(([v,n,x])=>`<label class="opt"><input type="radio" name="hr" value="${v}" ${(st.half==='maior'?'maior':'media')===v?'checked':''} data-ed="store.half"><span><b>${n}</b><small>${x}</small></span></label>`).join('')}</div></div>
   <div class="panel"><h2>Horários</h2><table class="tbl"><tbody>${[1,2,3,4,5,6,0].map(d=>{const h=st.hours[d];return `<tr><td style="width:40%"><label style="display:flex;align-items:center;gap:10px"><span class="sw"><input type="checkbox" ${h.on?'checked':''} data-ed="hour.on" data-id="${d}" aria-label="Abre ${DAYS[d]}"><span></span></span>${DAYS[d]}</label></td><td><input type="time" value="${h.o}" data-ed="hour.o" data-id="${d}" aria-label="Abre às" ${h.on?'':'disabled'}></td><td><input type="time" value="${h.c}" data-ed="hour.c" data-id="${d}" aria-label="Fecha às" ${h.on?'':'disabled'}></td></tr>`}).join('')}</tbody></table></div>
   <div class="panel"><h2>Dados da loja</h2><div class="frow"><label class="fld"><span>Nome</span><input value="${esc(st.name)}" data-ed="store.name"></label><label class="fld"><span>WhatsApp (com DDD)</span><input value="${esc(st.whatsapp)}" inputmode="tel" data-ed="store.whatsapp"></label></div>
-  <label class="fld"><span>Endereço</span><input value="${esc(st.address)}" data-ed="store.address"></label><label class="fld"><span>Chave Pix</span><input value="${esc(st.pix)}" data-ed="store.pix"></label><label class="fld"><span>PIN de acesso ao painel</span><input value="${esc(st.pin)}" inputmode="numeric" data-ed="store.pin" autocomplete="off"></label></div>
+  <label class="fld"><span>Endereço</span><input value="${esc(st.address)}" data-ed="store.address"></label><label class="fld"><span>Chave Pix</span><input value="${esc(st.pix)}" data-ed="store.pix"></label></div>
   <div class="panel"><h2>Demonstração</h2><p class="mut" style="margin:0 0 12px">Volta cardápio, bairros, cupons e pedidos para o exemplo original.</p><button class="btn ghost sm" data-act="reset">Restaurar dados de exemplo</button></div>`}
 };
-function mapUrl(o){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(`${o.addr.street}, ${o.addr.num} - ${o.zone.name}`)}
-function ocard(o){const i=FLOW.indexOf(o.status),nx=FLOW[i+1],ent=o.mode==='entrega';
- const lbl={preparo:'Aceitar pedido',forno:'Mandar pro forno',saiu:ent?'Despachar':'Pronto p/ retirada',entregue:ent?'Confirmar entrega':'Confirmar retirada'}[nx];
- const wa=o.cli.phone.replace(/\D/g,'');
- return `<article class="oc${o.status==='novo'?' new':''}"><div class="l1"><b class="num">#${o.id}</b><span class="mut num">${hm(o.at)} · há ${ago(o.at)}</span></div>
- <div style="margin-top:4px"><b>${esc(o.cli.name)}</b> · ${ent?esc(o.zone.name):'<span class="chip">Retirada</span>'}${o.sched?` <span class="chip">Agendado</span>`:''}</div>
- <ul>${o.items.map(x=>`<li>${x.qty}× ${esc(x.name)}${x.detail?` <small class="mut">(${esc(x.detail)})</small>`:''}</li>`).join('')}</ul>
- <div class="l1"><span>${PAY[o.pay.m]}${o.pay.change?` · troco p/ ${brl(o.pay.change)}`:''}</span><b class="num">${brl(o.total)}</b></div>
- ${ent?`<div class="mut" style="margin-top:4px;font-size:13.5px">${esc(o.addr.street)}, ${esc(o.addr.num)}${o.addr.comp?' — '+esc(o.addr.comp):''}${o.addr.ref?' · '+esc(o.addr.ref):''}</div>`:''}
- ${o.status==='cancelado'?'<div class="acts"><span class="chip no">Cancelado</span></div>':`<div class="acts">
- ${o.status==='forno'&&ent?`<select data-ed="order.drv" data-id="${o.id}" aria-label="Entregador do pedido ${o.id}"><option value="">Entregador…</option>${S.drivers.map(d=>`<option value="${d.id}" ${o.drv===d.id?'selected':''}>${esc(d.name)}</option>`).join('')}</select>`:''}
- ${nx?`<button class="btn sm" data-act="adv" data-id="${o.id}">${lbl}</button>`:''}
- ${o.status==='saiu'&&ent&&o.drv?`<span class="mut" style="font-size:13px">com ${esc((S.drivers.find(d=>d.id===o.drv)||{}).name||'')}</span>`:''}
- ${ent?`<a class="lk" href="${mapUrl(o)}" target="_blank" rel="noopener">Mapa</a>`:''}<a class="lk" href="https://wa.me/55${wa.replace(/^55/,'')}" target="_blank" rel="noopener">WhatsApp</a>
- ${['novo','preparo','forno'].includes(o.status)?`<button class="lnk" data-act="cancel" data-id="${o.id}" style="margin-left:auto">Cancelar</button>`:''}</div>`}</article>`}
+
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-op]');if(!t)return;const op=t.dataset.op,o=S.orders.find(x=>String(x.id)===String(t.dataset.id));
+ switch(op){
+ case 'go':{if(!o)return;const to=t.dataset.to;setStatus(o,to);toast(`#${o.id}: ${SL(to,o.mode)}`);renderAdmin();break}
+ case 'paid':o.paid=true;o.hist.push({s:'pix',at:Date.now(),by:user.name});save();toast(`Pix do #${o.id} confirmado`);renderAdmin();break;
+ case 'dispatch':{const sel=document.querySelector(`[data-drvsel="${o.id}"]`),d=sel&&sel.value;if(!d){toast('Escolha o entregador');sel&&sel.focus();return}o.drv=d;setStatus(o,'saiu');toast(`#${o.id} saiu com ${staffBy(d).name}`);renderAdmin();break}
+ case 'dispatchgrp':{const z=t.dataset.zone,sel=[...document.querySelectorAll('[data-grpsel]')].find(s=>s.dataset.grpsel===z),d=sel&&sel.value;if(!d){toast('Escolha o entregador');sel&&sel.focus();return}
+  const l=S.orders.filter(x=>x.status==='pronto'&&x.mode==='entrega'&&x.zone.name===z);l.forEach(x=>{x.drv=d;setStatus(x,'saiu')});toast(`${l.length} pedido${l.length>1?'s':''} saíram com ${staffBy(d).name}`);renderAdmin();break}
+ case 'take':{if(!o||o.status!=='pronto'){toast('Esse pedido já saiu');renderAdmin();return}o.drv=user.id;setStatus(o,'saiu');toast(`#${o.id} está com você. Boa entrega!`);renderAdmin();break}
+ case 'takegrp':{const l=S.orders.filter(x=>x.status==='pronto'&&x.mode==='entrega'&&x.zone.name===t.dataset.zone&&(!x.drv||x.drv===user.id));l.forEach(x=>{x.drv=user.id;setStatus(x,'saiu')});toast(`${l.length} pedidos estão com você`);renderAdmin();break}
+ case 'deliver':{if(!o)return;const msg=o.pay.m==='dinheiro'?`Entregou o #${o.id} e recebeu ${brl(o.total)} em dinheiro?`:o.pay.m==='cartao'?`Entregou o #${o.id} e passou ${brl(o.total)} na maquininha?`:`Entregou o #${o.id}?`;if(await ask(msg,'Sim, entreguei')){setStatus(o,'entregue');toast('Entrega registrada');renderAdmin()}break}
+ case 'cancel':{if(!o)return;const r=await askReason(`${o.status==='novo'?'Recusar':'Cancelar'} o pedido #${o.id} de ${o.cli.name}? Escolha o motivo:`);if(r){setStatus(o,'cancelado',{reason:r});toast(`Pedido #${o.id} cancelado`);renderAdmin()}break}
+ case 'staffnew':S.staff.push({id:'s'+uid(),name:'Nova pessoa',role:'atendente',pin:String(Math.floor(1000+Math.random()*9000)),on:true});save();renderAdmin();toast('Pessoa adicionada. Ajuste nome, função e PIN.');break;
+ case 'staffdel':{const x=staffBy(t.dataset.id);if(x&&await ask(`Excluir ${x.name} da equipe? O PIN dele para de funcionar.`,'Excluir')){S.staff=S.staff.filter(y=>y.id!==x.id);save();renderAdmin()}break}
+ }});
+let kseen=new Set(S.orders.filter(o=>o.status!=='novo').map(o=>o.id));
+window.addEventListener('storage',e=>{if(e.key!==K||!user||view()!=='admin')return;const ns=get(K,S);
+ if(user.role==='cozinha'){const n=ns.orders.filter(o=>o.status==='preparo'&&!kseen.has(o.id));if(n.length){beep(3);toast(`Novo pedido na cozinha: #${n[0].id}`)}}
+ if(user.role==='entregador'){const n=ns.orders.filter(o=>o.status==='pronto'&&o.mode==='entrega'&&!kseen.has(o.id));if(n.length){beep(2);toast(`Pedido #${n[0].id} pronto para sair`)}}
+ ns.orders.forEach(o=>{if(o.status!=='novo')kseen.add(o.id)})});
 
 function productForm(p){const n=!p;p=p||{id:'',cat:pf&&pf.cat||'salgadas',name:'',desc:'',price:'',promo:null,art:'pizza',img:'',tag:''};
  layer='pf';openLayer(`<div class="hd"><h2 id="lt">${n?'Novo produto':'Editar produto'}</h2>${X}</div>
@@ -1061,7 +1201,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]
  case 'copypix':try{await navigator.clipboard.writeText(S.store.pix);toast('Chave Pix copiada')}catch(err){toast('Não deu para copiar. Selecione a chave e copie.')}break;
  case 'atab':atab=id;renderAdmin();scrollTo(0,0);break;
  case 'viewsite':location.hash='inicio';break;
- case 'logout':authed=false;try{sessionStorage.removeItem('fdv_adm')}catch(e){}renderAdmin();break;
+ case 'logout':user=null;authed=false;try{sessionStorage.removeItem('nb_user')}catch(e){}renderAdmin();break;
  case 'adv':{const o=S.orders.find(x=>x.id==id),nx=FLOW[FLOW.indexOf(o.status)+1];if(nx==='saiu'&&o.mode==='entrega'&&!o.drv){toast('Escolha o entregador antes de despachar');const s=t.parentElement.querySelector('select');s&&s.focus();return}
   o.status=nx;o.hist.push({s:nx,at:Date.now()});if(nx==='saiu'&&o.mode==='entrega'){const z=S.zones.find(x=>x.name===o.zone.name);o.eta=Date.now()+((z?z.tmax:o.zone.tmax)-5)*60000}save();renderAdmin();toast(`Pedido #${o.id}: ${SL(nx,o.mode)}`);break}
  case 'cancel':{const o=S.orders.find(x=>x.id==id);if(await ask(`Cancelar o pedido #${o.id} de ${o.cli.name}? O cliente verá o pedido como cancelado.`,'Cancelar pedido')){o.status='cancelado';o.hist.push({s:'cancelado',at:Date.now()});save();renderAdmin();toast(`Pedido #${o.id} cancelado`)}break}
@@ -1084,13 +1224,15 @@ document.addEventListener('change',e=>{const el=e.target;
  if(el.dataset.co){const k=el.dataset.co;co[k]=el.value;if(['mode','zone','pay'].includes(k)){if(co.err[k])delete co.err[k];renderCO()}return}
  if(el.dataset.actChange==='pickorder'){trackSel=+el.value;renderTrack();return}
  if(el.dataset.ed){const [kind,f]=el.dataset.ed.split('.'),id=el.dataset.id;let v=el.type==='checkbox'?el.checked:el.type==='number'?(el.value===''?null:+el.value):el.value;
-  let obj=kind==='store'?S.store:kind==='hour'?S.store.hours[+id]:({prod:S.products,zone:S.zones,coupon:S.coupons,border:S.borders,extra:S.extras||[],drv:S.drivers,order:S.orders}[kind]||[]).find(x=>String(x.id)===String(id));if(!obj)return;
+  let obj=kind==='store'?S.store:kind==='sla'?(S.store.sla=S.store.sla||{}):kind==='hour'?S.store.hours[+id]:({prod:S.products,zone:S.zones,coupon:S.coupons,border:S.borders,extra:S.extras||[],staff:S.staff,order:S.orders}[kind]||[]).find(x=>String(x.id)===String(id));if(!obj)return;
   if(kind==='prod'&&f==='price'&&(!v||v<=0)){toast('O preço precisa ser maior que zero');el.value=obj.price;return}
   if(kind==='prod'&&f==='promo'&&v!=null&&v>=obj.price){toast('A promoção precisa ser menor que o preço normal');el.value=obj.promo??'';return}
+  if(kind==='staff'&&f==='pin'&&(!/^\d{4,6}$/.test(String(v))||S.staff.some(x=>x.id!==obj.id&&String(x.pin)===String(v)))){toast('Use um PIN de 4 a 6 números que ninguém mais use');el.value=obj.pin;return}
+  if(kind==='sla'&&(!v||v<1)){toast('Informe os minutos');el.value=sla()[f];return}
   if(kind==='extra'&&f==='price'&&(v==null||v<0)){toast('Informe um valor válido');el.value=obj.price;return}
   if(['fee','tmin','tmax','min','prep'].includes(f)&&(v==null||v<0)){toast('Informe um número válido');el.value=obj[f];return}
   if(f==='drv'&&v==='')v=null;obj[f]=v;save();
-  if(kind==='hour'&&f==='on'||kind==='store'&&f==='force'||kind==='drv'||kind==='order'||kind==='store'&&(f==='pickup'||f==='onlyZones'))renderAdmin();
+  if(kind==='hour'&&f==='on'||kind==='store'&&f==='force'||kind==='drv'||kind==='order'||kind==='store'&&(f==='pickup'||f==='onlyZones')||kind==='staff'&&(f==='role'||f==='on'))renderAdmin();
   toast(kind==='order'?'Entregador definido':'Salvo')}
 });
 document.addEventListener('input',e=>{const el=e.target;if(el.id==='q')renderMenu();else if(el.dataset.pm==='obs')pm.obs=el.value;else if(el.dataset.pm==='fq'){pm.fq=el.value;applyFq()}else if(el.dataset.co&&!['mode','zone','pay'].includes(el.dataset.co)){co[el.dataset.co]=el.value;if(co.err[el.dataset.co]){delete co.err[el.dataset.co];const f=el.closest('.fld');f.classList.remove('bad');f.querySelector('.err')?.remove()}}});
@@ -1098,7 +1240,7 @@ document.addEventListener('submit',e=>{const f=e.target,k=f.dataset.form;if(!k)r
  if(k==='cp'){const c=String(d.get('c')||'').trim().toUpperCase();if(!c){cart.coupon=null}else{const r=couponCheck(c,totals().sub);if(!r.c){toast(r.err);f.querySelector('input').focus();return}cart.coupon=c;toast(r.err?r.err:'Cupom aplicado')}saveCart();renderCart()}
  if(k==='co'){$('[data-act=conext]')?.click()}
  if(k==='look'){const n=+d.get('n'),o=S.orders.find(x=>x.id===n);if(o){trackSel=n;renderTrack()}else toast('Não encontramos esse número de pedido')}
- if(k==='login'){if(String(d.get('pin'))===String(S.store.pin)){authed=true;try{sessionStorage.setItem('fdv_adm','1')}catch(e){}renderAdmin()}else{toast('PIN incorreto');const i=f.querySelector('input');i.value='';i.focus()}}
+ if(k==='login'){const u=(S.staff||[]).find(x=>x.on!==false&&String(x.pin)===String(d.get('pin')).trim());if(u){user=u;authed=true;atab=null;try{sessionStorage.setItem('nb_user',u.id)}catch(e){}beep(1);renderAdmin();scrollTo(0,0)}else{toast('PIN não encontrado');const i=f.querySelector('input');i.value='';i.focus()}}
  if(k==='cnew'){const code=String(d.get('code')).trim().toUpperCase().replace(/\s+/g,'');if(!code)return;if(S.coupons.some(c=>c.code===code)){toast('Já existe um cupom com esse código');return}
   S.coupons.push({id:'c'+uid(),code,title:String(d.get('title')).trim()||code,type:d.get('type'),value:+d.get('value')||0,min:+d.get('min')||0,active:true,banner:true});save();renderAdmin();toast(`Cupom ${code} criado`)}
  if(k==='pf'){const id=f.dataset.id,price=+d.get('price'),promo=d.get('promo')===''?null:+d.get('promo');if(!(price>0)){toast('Informe o preço');return}if(promo!=null&&promo>=price){toast('A promoção precisa ser menor que o preço');return}
@@ -1109,9 +1251,9 @@ document.addEventListener('submit',e=>{const f=e.target,k=f.dataset.form;if(!k)r
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&layer&&!document.querySelector('.ask'))closeLayer()});
 window.addEventListener('hashchange',route);
 window.addEventListener('storage',e=>{if(e.key!==K)return;S=get(K,S);const nw=S.orders.filter(o=>!seen.has(o.id));nw.forEach(o=>seen.add(o.id));
- if(nw.length&&view()==='admin'&&authed){toast(`Novo pedido #${nw[0].id} de ${nw[0].cli.name}!`);document.title='(Novo pedido) '+S.store.name}refresh()});
+ if(nw.length&&view()==='admin'&&user&&['dono','atendente'].includes(user.role)){beep(3);toast(`Novo pedido #${nw[0].id} de ${nw[0].cli.name}!`);document.title='(Novo pedido) '+S.store.name}refresh()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)document.title=S.store.name+' — Pizzaria'});
-setInterval(()=>{const v=view();if(v==='admin'&&atab==='pedidos'&&!document.activeElement?.closest('#admin select'))renderAdmin();else if(v==='track')renderTrack()},30000);
+setInterval(()=>{const v=view();if(v==='admin'&&['atendimento','cozinha','entregas','entregador','resumo'].includes(atab)&&!document.activeElement?.closest('#admin select'))renderAdmin();else if(v==='track')renderTrack()},20000);
 // limpa itens do carrinho cujo produto saiu do cardápio
 cart.items=cart.items.filter(i=>{const p=prod(i.pid);return p&&p.active&&!p.soldout});saveCart();
 route();boot();
